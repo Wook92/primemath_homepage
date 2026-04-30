@@ -27,7 +27,7 @@ outputType = "webview"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "python3 server.py"
+args = "python3 -m watchdog.watchmedo auto-restart --patterns='*.py;*.html;*.css;*.js' --recursive -- python3 server.py"
 waitForPort = 5000
 
 [[ports]]
