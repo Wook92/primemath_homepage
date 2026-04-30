@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/media.css">
+    <link rel="stylesheet" href="/css/reset.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/2.0.0/iconify-icon.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="/js/script.js"></script>
+    <title>프라임수학</title>
+    <style>
+        /* ── 히어로 (커버) ── */
+        .bn-hero {
+            background: #0D0D0D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 80px;
+            padding: 90px 60px;
+        }
+        .bn-hero__text {
+            flex: 1;
+            max-width: 520px;
+        }
+        .bn-hero__text .label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #C9A84C;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .bn-hero__text h2 {
+            font-size: 46px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.25;
+            margin-bottom: 24px;
+        }
+        .bn-hero__text h2 span {
+            color: #C9A84C;
+        }
+        .bn-hero__text p {
+            font-size: 17px;
+            color: #A0A0A0;
+            line-height: 1.85;
+        }
+        .bn-hero__cover {
+            flex: 0 0 auto;
+            width: 280px;
+        }
+        .bn-hero__cover img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(201,168,76,0.25);
+        }
+
+        /* ── 이유 카드 ── */
+        .bn-why {
+            background: #F8FAFF;
+            padding: 72px 40px;
+            text-align: center;
+        }
+        .bn-why .label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2563EB;
+            letter-spacing: 0.08em;
+            margin-bottom: 12px;
+        }
+        .bn-why h3 {
+            font-size: 34px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 48px;
+            line-height: 1.4;
+        }
+        .bn-why__cards {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .bn-why__card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 36px 28px;
+            width: 260px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            border: 1px solid #E5E7EB;
+            text-align: left;
+        }
+        .bn-why__card .icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+        .bn-why__card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+        .bn-why__card p {
+            font-size: 14px;
+            color: #6B7280;
+            line-height: 1.7;
+        }
+
+        /* ── 사진 섹션 ── */
+        .bn-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 80px;
+            padding: 90px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .bn-section.reverse {
+            flex-direction: row-reverse;
+        }
+        .bn-section__text {
+            flex: 1;
+            min-width: 0;
+        }
+        .bn-section__text .label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2563EB;
+            letter-spacing: 0.06em;
+            margin-bottom: 14px;
+        }
+        .bn-section__text h3 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #111827;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+        .bn-section__text p {
+            font-size: 16px;
+            color: #4B5563;
+            line-height: 1.85;
+        }
+        .bn-section__img {
+            flex: 0 0 auto;
+            width: 420px;
+        }
+        .bn-section__img img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.13);
+            border: 1px solid #E5E7EB;
+            display: block;
+        }
+        .bn-divider {
+            width: 100%;
+            max-width: 1100px;
+            height: 1px;
+            background: #F3F4F6;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 900px) {
+            .bn-hero {
+                flex-direction: column-reverse;
+                gap: 40px;
+                padding: 60px 24px;
+            }
+            .bn-hero__cover { width: 200px; }
+            .bn-hero__text h2 { font-size: 32px; }
+            .bn-section, .bn-section.reverse {
+                flex-direction: column;
+                gap: 40px;
+                padding: 60px 24px;
+            }
+            .bn-section__img { width: 100%; }
+            .bn-section__text h3 { font-size: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="root">
+
+    <!-- 헤더연결 -->
+    <div class="head"></div>
+
+    <!-- 컨텐츠 -->
+    <div class="contentWrap">
+
+        <!-- 배너 -->
+        <div class="contentBanner system_banner bannerdiv bg">
+            <div>
+                <div class="bannertextDiv">
+                    <p>"개념을 내 것으로"</p>
+                    <h2>백지복습</h2>
+                    <h4>가장 효과적인 개념 복습법, 프라임수학만의 백지복습 교재로 완성합니다.</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- 히어로: 교재 소개 -->
+        <div class="bn-hero">
+            <div class="bn-hero__text">
+                <p class="label">Blank Paper Review</p>
+                <h2>아무것도 없는<br>백지 위에<br><span>개념을 써내려가다</span></h2>
+                <p>
+                    개념 복습의 가장 효과적인 방법은 백지복습입니다.<br>
+                    하지만 빈 종이만 주면 어디서부터 시작해야 할지 막막하죠.<br><br>
+                    그래서 프라임수학이 직접 백지복습 교재를 제작했습니다.<br>
+                    교재의 안내에 따라 개념을 정리하다 보면,<br>
+                    자연스럽게 수학 개념이 머릿속에 자리 잡습니다.
+                </p>
+            </div>
+            <div class="bn-hero__cover">
+                <img src="/images/blanknote-cover.jpg" alt="백지복습 교재 표지">
+            </div>
+        </div>
+
+        <!-- 왜 백지복습인가 -->
+        <div class="bn-why">
+            <p class="label">Why Blank Paper Review?</p>
+            <h3>왜 백지복습이 효과적인가요?</h3>
+            <div class="bn-why__cards">
+                <div class="bn-why__card">
+                    <div class="icon">✍️</div>
+                    <h4>능동적 인출 훈련</h4>
+                    <p>읽고 이해하는 것보다 직접 써내려가며 기억을 꺼내는 과정이 장기 기억 형성에 훨씬 효과적입니다.</p>
+                </div>
+                <div class="bn-why__card">
+                    <div class="icon">🎯</div>
+                    <h4>취약 개념 발견</h4>
+                    <p>쓰다가 막히는 부분이 곧 내가 모르는 부분입니다. 백지복습으로 정확히 어디가 부족한지 스스로 파악합니다.</p>
+                </div>
+                <div class="bn-why__card">
+                    <div class="icon">🔁</div>
+                    <h4>반복으로 완성</h4>
+                    <p>술술 쓸 수 있을 때까지 반복합니다. 시험장에서도 흔들리지 않는 탄탄한 개념을 완성합니다.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 섹션 1: 백지복습 실제 모습 (세로 사진) -->
+        <div class="bn-section">
+            <div class="bn-section__text">
+                <p class="label">01 · Student's Blank Review</p>
+                <h3>개념을 손으로 써내려가며<br>완전히 내 것으로</h3>
+                <p>
+                    학생이 교재를 보며 개념을 빈 종이에 직접 써내려갑니다.<br>
+                    단순히 읽는 것이 아니라, 기억을 꺼내어 쓰는 과정에서<br>
+                    개념이 머릿속에 확실하게 새겨집니다.<br><br>
+                    막히는 부분 없이 끝까지 쓸 수 있다면<br>
+                    그 개념은 완전히 내 것이 된 것입니다.
+                </p>
+            </div>
+            <div class="bn-section__img">
+                <img src="/images/blanknote-01.jpg" alt="백지복습 학생 필기 예시 1" style="aspect-ratio:860/1100;">
+            </div>
+        </div>
+
+        <div class="bn-divider"></div>
+
+        <!-- 섹션 2: 백지복습 교재 (가로 사진) -->
+        <div class="bn-section reverse" style="margin-bottom: 60px;">
+            <div class="bn-section__text">
+                <p class="label">02 · Prime Math Textbook</p>
+                <h3>프라임수학이 직접 제작한<br>백지복습 전용 교재</h3>
+                <p>
+                    막막한 백지 앞에서 혼자 고민하지 않아도 됩니다.<br>
+                    프라임수학의 백지복습 교재는 단원별 핵심 개념을<br>
+                    체계적으로 정리할 수 있도록 설계되어 있습니다.<br><br>
+                    교재의 흐름을 따라가다 보면 어느새 개념 전체가<br>
+                    머릿속에 완성되는 경험을 하게 됩니다.
+                </p>
+            </div>
+            <div class="bn-section__img">
+                <img src="/images/blanknote-02.jpg" alt="백지복습 교재 내용" style="aspect-ratio:850/604;">
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 푸터연결 -->
+<div class="footer" style="margin-top: 0;"></div>
+
+</body>
+
+</html>
