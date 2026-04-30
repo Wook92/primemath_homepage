@@ -1,0 +1,1144 @@
+@media all and (min-width:1024px) and (max-width:1520px) { 
+    .total-menu{
+        display: none;
+    }
+
+    .headerinnerwrap{
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    // 메인
+    .w1420{
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+    .studyroom-p03{
+        width: 100% !important;
+    }
+    .buttondiv{
+        bottom: 24%;
+        right: 2%;
+    }
+    #fullpage .sectiondiv .left{
+        padding-left: 100px;
+    }
+
+    #fp-nav.fp-right{
+        left: 1%;
+    }
+
+    .index01imgDiv,
+    .index02imgDiv,
+    .index03imgDiv,
+    .index04imgDiv{
+        width: 40%;
+        padding-right: 5%;
+        img{
+            width: 100% !important;
+        }
+    }
+
+    #fullpage .sectiondiv .left h3{
+        font-size: 18px;
+    }
+    #fullpage .sectiondiv .left h2,
+    #fullpage .sectiondiv .left h2 span{
+        font-size: 40px !important;
+    }
+    #fullpage .sectiondiv .left p{
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    // 메뉴
+    .sidemenuDiv{
+        .off-bg{
+            display: none;
+        }
+
+        .offcanvas-body .flexoff .right{
+            width: 100%;
+            padding-left: 10%;
+            padding-top: 40px;
+        }
+
+        .offcanvas-body .flexoff .right .bigul > li:nth-child(1){
+            margin-top: 50px;
+        }
+        .offcanvas-body .flexoff .right .bigul > li p{
+            font-size: 18px;
+        }
+        .offcanvas-body .flexoff .right .bigul > li ul li{
+            font-size: 16px;
+        }
+    }
+
+    // 푸터
+    .footer-top{
+        padding: 25px 5%;   
+    }
+    .footer-bottom{
+        padding: 50px 5%;
+    }
+
+    // 서브
+    .method_banner{
+        height: auto;
+        padding: 60px 0;
+    }
+
+    .bannertextDiv h2{
+        font-size: 42px;
+    }
+    .bannertextDiv h4{
+        font-size: 20px;
+    }
+
+    .bannerdiv{
+        height: auto;
+        padding: 66px 0;
+    }
+
+    .bannertextDiv p{
+        font-size: 22px;
+    }
+
+    .directordiv .whitebg .methodbigp{
+        font-size: 20px;
+        line-height: 26px;
+    }
+
+    .directordiv .whitebg .methodbigp span{
+        font-size: 20px;
+    }
+
+
+    .directorswiperdiv .swiper-button-next,
+    .directorswiperdiv .swiper-button-prev{
+        display: none;
+    }
+
+    .teacherlist-ul{
+        gap: 20px;
+    }
+
+    .teacherlist-ul li{
+        width: calc(100%/3 - 14px);
+        img{
+            width: 100%;
+        }
+    }
+
+    .academyconflexDiv .imgdiv{
+        display: none;
+    }
+
+    .bookcontitute{
+        height: auto;
+        padding-bottom: 60px;
+        .titlediv{
+            margin-top: 60px;
+        }
+        .bookcontitute-flex{
+            img{
+                width: 400px;
+            }
+        }
+    }
+
+    .systemcontituteDiv img{
+        width: 350px;
+    }
+
+
+    .conceptballdiv img{
+        width: 100%;
+    }
+
+    .solvingul li img{
+        width: 100%;
+    }
+
+    .clinicDiv h3{
+        font-size: 28px;
+        line-height: 38px;
+    }
+    .clinicDiv img{
+        width: 360px;
+    }
+
+    .clinicDiv p{
+        font-size: 16px;
+        margin-top: 22px;
+        line-height: 22px;
+    }
+
+    .bookleftdivContent{
+        display: block;
+        padding-left: 0;
+        padding: 0 5%;
+        margin-top: 80px;
+        .bookleftdiv{
+            margin-right: 0;
+        }
+        .bookrightdiv{
+            margin-top: 120px;
+            text-align: center;
+            .name{
+                text-align: left;
+            }
+        }
+        
+    }
+} 
+
+
+// 테블릿, 노트북
+@media all and (min-width:768px) and (max-width:1024px){
+    .total-menu{
+        display: none;
+    }
+
+    .headerinnerwrap{
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    // 메인
+    .w1420{
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+    .studyroom-p03{
+        width: 100% !important;
+    }
+    #fullpage .sectiondiv{
+        display: block;
+        > div:nth-child(2){
+            width: 100%;
+            text-align: right;
+            img{
+                width: 40% !important;
+            }
+        }
+    }
+    .buttondiv{
+        bottom: 24%;
+        right: 2%;
+    }
+    #fullpage .sectiondiv .left{
+        padding-left: 100px;
+    }
+
+    #fp-nav.fp-right{
+        left: 1%;
+    }
+
+    .index01imgDiv,
+    .index02imgDiv,
+    .index03imgDiv,
+    .index04imgDiv{
+        width: 40%;
+        padding-right: 5%;
+        img{
+            width: 100% !important;
+        }
+    }
+
+    #fullpage .sectiondiv .left h3{
+        font-size: 18px;
+    }
+    #fullpage .sectiondiv .left h2,
+    #fullpage .sectiondiv .left h2 span{
+        font-size: 32px !important;
+    }
+    #fullpage .sectiondiv .left p{
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+     // 메뉴
+    .sidemenuDiv{
+        .off-bg{
+            display: none;
+        }
+
+        .offcanvas-body .flexoff .right{
+            width: 100%;
+            padding-left: 5%;
+            padding-right: 5%;
+            padding-top: 40px;
+        }
+
+        .offcanvas-body .flexoff .right .bigul > li:nth-child(1){
+            margin-top: 50px;
+        }
+        .offcanvas-body .flexoff .right .bigul > li p{
+            font-size: 18px;
+        }
+        .offcanvas-body .flexoff .right .bigul > li ul li{
+            font-size: 16px;
+        }
+    }
+
+    .offcanvas .offcanvas-body .flexoff .right .bigul > li{
+        display: block;
+    }
+
+    .offcanvas .offcanvas-body .flexoff .right .bigul > li ul{
+        margin-top: 15px;
+    }
+
+    // 푸터
+    .footer-top{
+        padding: 25px 5%;   
+    }
+    .footer-bottom{
+        padding: 50px 5%;
+    }
+    #fullpage .footersection .footer-bottom{
+        width: 100%;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+     // 서브
+    .method_banner{
+        height: auto;
+        padding: 60px 0;
+    }
+
+    .titlediv .p03{
+        width: 100%;
+        font-size: 16px;
+        line-height: 26px;
+        margin-top: 25px;
+    }
+
+    .methodtediv{
+        display: block;
+        > div:nth-child(2){
+            margin-top: 20px;
+        }
+    }
+
+    .bannertextDiv h2{
+        font-size: 42px;
+    }
+    .bannertextDiv h4{
+        font-size: 20px;
+    }
+
+    .bannerdiv{
+        height: auto;
+        padding: 66px 0;
+    }
+
+    .bannertextDiv p{
+        font-size: 22px;
+    }
+
+    .directordiv .whitebg .methodbigp{
+        font-size: 20px;
+        line-height: 26px;
+    }
+
+    .directordiv .whitebg .methodbigp span{
+        font-size: 20px;
+    }
+
+
+    .directorswiperdiv .swiper-button-next,
+    .directorswiperdiv .swiper-button-prev{
+        display: none;
+    }
+
+    .directordiv .bluebg .directorname{
+        right: 102px;
+    }
+
+    .directordiv .whitebg .careerdiv{
+        padding-left: 128px;
+    }
+
+    .directorswiperdiv{
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .teacherlist-ul{
+        gap: 20px;
+    }
+
+    .teacherlist-ul li{
+        width: calc(100%/2 - 10px);
+        img{
+            width: 100%;
+        }
+    }
+
+    .roaddiv{
+        max-width: 100%;
+        overflow: auto;
+    }
+    .mapdiv .roaddiv ul{
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .academyconflexDiv .imgdiv{
+        display: none;
+    }
+
+    .bookcontitute{
+        height: auto;
+        padding-bottom: 60px;
+        .titlediv{
+            margin-top: 60px;
+        }
+        .bookcontitute-flex{
+            img{
+                width: 270px;
+            }
+        }
+    }
+
+    .systemcontitute{
+        height: auto;
+        padding: 60px 5%;
+        div{
+            width: 100%;
+        }
+    }
+
+    .systemcontituteDiv{
+        flex-direction: column;
+        .imgbox{
+            text-align: right;
+            margin-top: 50px;
+        }
+    }
+
+    .systemcontituteDiv img{
+        width: 350px;
+    }
+
+    .systemcontituteDiv .div01,
+    .systemcontituteDiv .div02{
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .systemcontituteDiv .div02 {
+        width: 100%;
+        margin-right: 0;
+        order: 1;
+    }
+
+    .youtubediv iframe{
+        width: 100%;
+    }
+
+
+    .conceptballdiv img{
+        width: 100%;
+    }
+
+    .solvingul{
+        flex-direction: column;
+        .bluearrowimg{
+            transform: rotate(90deg);
+        }
+    }
+
+    .solvingul .solving-img-arrow{
+        position: absolute;
+        top: unset;
+        bottom: -142px;
+        left: 50%;
+        transform: translateX(-50%);
+        right: unset;
+    }
+
+    .solvingul li img{
+        width: 100%;
+    }
+
+    .clinicDiv h3{
+        font-size: 28px;
+        line-height: 38px;
+    }
+    .clinicDiv img{
+        width: 360px;
+    }
+
+    .clinicDiv p{
+        font-size: 16px;
+        margin-top: 22px;
+        line-height: 22px;
+    }
+
+    .bookleftdivContent{
+        display: block;
+        padding-left: 0;
+        padding: 0 5%;
+        margin-top: 80px;
+        .bookleftdiv{
+            margin-right: 0;
+        }
+        .bookrightdiv{
+            margin-top: 80px;
+            text-align: center;
+            .name{
+                text-align: left;
+            }
+            img{
+                width: 100%;
+            }
+        }
+        
+    }
+}
+
+
+// 모바일
+@media all and (min-width:768px){
+    .accordion{
+        display: none;
+    }
+}
+
+@media all and (max-width:768px){
+    #fullpage .ptsec .sectiondiv{
+        margin-top: 0 !important;
+    }
+    .headerinnerwrap{
+        height: 48px !important;
+        .logo{
+            margin-top: 4px;
+        }
+    }
+
+    .headerinner .logoimg{
+        height: 30px !important;
+    }
+    .total-menu{
+        display: none;
+    }
+
+    .headerinnerwrap{
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    // 메인
+    .w1420{
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+    .studyroom-p03{
+        width: 100% !important;
+    }
+    #fullpage .sectiondiv{
+        display: block;
+        > div:nth-child(2){
+            width: 100%;
+            text-align: right;
+            margin-top: 30px;
+            img{
+                width: 75% !important;
+            }
+        }
+    }
+    .buttondiv{
+        bottom: 24%;
+        right: 2%;
+    }
+    #fullpage .sectiondiv .left{
+        width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    #fp-nav.fp-right{
+        display: none;
+    }
+
+    .index01imgDiv,
+    .index02imgDiv,
+    .index03imgDiv,
+    .index04imgDiv{
+        width: 40%;
+        padding-right: 5%;
+        img{
+            width: 100% !important;
+        }
+    }
+
+    #fullpage .sectiondiv .left h3{
+        font-size: 14px;
+    }
+    #fullpage .sectiondiv .left h2,
+    #fullpage .sectiondiv .left h2 span{
+        font-size: 24px !important;
+    }
+    #fullpage .sectiondiv .left p{
+        font-size: 14px;
+        line-height: 20px;
+        margin-top: 20px;
+    }
+
+    .titlediv{
+        padding-left: 5%;
+        padding-right: 5%;
+        margin-top: 50px;
+    }
+
+     // 메뉴
+    .sidemenuDiv{
+        .off-bg{
+            display: none;
+        }
+
+        .right{
+            display: none;
+        }
+
+        .accordion{
+            width: 100%;
+            margin-top: 64px;
+
+            .accordion-item{
+                border: none;
+                .accordion-button{
+                    border-radius: 0;
+                    font-size: 20px;
+                    padding-left: 20px !important;
+                    font-weight: 500;
+                }
+                .accordion-body{
+                    padding-left: 0;
+                    padding-right: 0;
+                    padding-top: 0;
+                }
+                .accordion-body ul li{
+                    padding-top: 18px;
+                    padding-bottom: 18px;
+                    padding-left: 20px !important;
+                    border-bottom: 1px solid #dee2e6;
+                    a{
+                        display: block;
+                        width: 100%;
+                    }
+                }
+            }
+        }
+    }
+
+
+
+    // 푸터
+    .footer{
+        margin-top: 60px;
+    }
+    .footer-top{
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 25px 5%;   
+    }
+    .footer-bottom{
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 50px 5%;
+        div:nth-child(1){
+            width: 100%;
+            padding-top: 0 !important;
+        }
+    }
+    #fullpage .footersection .footer-bottom{
+        display: block;
+        width: 100%;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .footer-bottom-left img{
+        height: 35px !important;
+    }
+
+    .footer-bottom-right{
+        padding-top: 30px !important;
+    }
+
+    .footer-bottom .copyright{
+        margin-top: 5px;
+    }
+
+    .footer-bottom-right p{
+        font-size: 20px;
+    }
+
+    .footer-bottom-right ul{
+        margin-top: 10px;
+    }
+
+    .footer-bottom .footer-bottom-left ul{
+        margin-top: 25px;
+    }
+
+     // 서브
+    .method_banner{
+        height: auto;
+        padding: 60px 20px;
+    }
+
+    .titlediv h3{
+        font-size: 22px;
+        line-height: 28px;
+        word-break: keep-all;
+    }
+
+    .titlediv .p03{
+        width: 100% !important;
+        font-size: 16px;
+        line-height: 26px;
+        margin-top: 25px;
+    }
+
+    .titlediv .p03 br{
+        display: none !important;
+    }
+
+    .methodtediv{
+        display: block;
+        > div:nth-child(2){
+            margin-top: 20px;
+        }
+        .whitebox{
+            width: 100%;
+        }
+    }
+
+    .methodtediv .whitebox ul li{
+        line-height: 22px;
+    }
+
+    .bannertextDiv h2{
+        font-size: 34px;
+    }
+    .bannertextDiv h4{
+        font-size: 15px;
+        line-height: 22px;
+        margin-top: 15px;
+        word-break: keep-all;
+    }
+
+    .bannerdiv{
+        height: auto;
+        padding: 50px 5%;
+        margin-top: 48px;
+    }
+
+    .directordiv{
+        height: auto;
+        flex-direction: column;
+    }
+
+    .bannertextDiv p{
+        font-size: 18px;
+    }
+
+    .directordiv .bluebg{
+        width: 100%;
+        height: auto;
+        padding-top: 50px;
+    }
+
+    .directordiv .bluebg:after{
+        content: "";
+        display: block;
+        width: 50%;
+        height: 100%;
+        position: absolute;
+        background-color: #fff;
+        top: 0;
+        right: 0;
+        z-index: 1;
+    }
+
+    .directordiv .whitebg{
+        padding-top: 0;
+        padding-left: 0;
+    }
+
+    .directordiv .whitebg .methodbigp{
+        font-size: 20px;
+        line-height: 26px;
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .directordiv .whitebg .methodbigp span{
+        font-size: 20px;
+    }
+
+    .directordiv .bluebg .directorimg{
+        position: unset;
+        img{
+            width: 100%;
+            position: relative;
+            z-index: 3;
+            margin-bottom: -4px;
+        }
+    }
+
+
+    .directorswiperdiv .swiper-button-next,
+    .directorswiperdiv .swiper-button-prev{
+        display: none;
+    }
+
+    .directordiv .bluebg .directorname{
+        right: unset;
+        left: 10%;
+        top: unset;
+        bottom: 8%;
+        z-index: 5;
+    }
+
+    .directordiv .whitebg .careerdiv{
+        padding-left: 0;
+        padding-top: 50px;
+        text-align: center;
+    }
+
+    .directordiv .whitebg .careerdiv .name{
+        justify-content: center;
+    }
+
+    .directorswiperdiv{
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .teacherlist-ul{
+        gap: 20px;
+    }
+
+    .teacherlist-ul li{
+        width: 100%;
+        img{
+            width: 100%;
+        }
+    }
+
+    .roaddiv{
+        max-width: 100%;
+        overflow: auto;
+    }
+    .mapdiv .roaddiv ul{
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .academyconflexDiv .imgdiv{
+        display: none;
+    }
+
+    .bookcontitute{
+        height: auto;
+        padding-bottom: 60px;
+        .titlediv{
+            margin-top: 40px;
+        }
+        .bookcontitute-flex{
+            img{
+                width: 270px;
+            }
+        }
+    }
+
+    .systemcontitute{
+        height: auto;
+        padding: 60px 5%;
+        div{
+            width: 100%;
+        }
+    }
+
+    .systemcontituteDiv{
+        flex-direction: column;
+        .imgbox{
+            text-align: right;
+            margin-top: 50px;
+        }
+    }
+
+    .systemcontituteDiv img{
+        width: 350px;
+    }
+
+    .systemcontituteDiv .div01,
+    .systemcontituteDiv .div02{
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .systemcontituteDiv .div02 {
+        width: 100%;
+        margin-right: 0;
+        order: 1;
+    }
+
+    .youtubediv iframe{
+        width: 100%;
+        height: 300px;
+    }
+
+
+    .conceptballdiv img{
+        width: 100%;
+    }
+
+    .solvingul{
+        flex-direction: column;
+        .bluearrowimg{
+            width: 46px;
+            transform: rotate(90deg);
+        }
+    }
+
+    .solvingul .solving-img-arrow{
+        position: absolute;
+        top: unset;
+        bottom: -170px;
+        left: 50%;
+        transform: translateX(-50%);
+        right: unset;
+    }
+
+    .solvingul li img{
+        width: 100%;
+    }
+
+    .clinicDiv h3{
+        font-size: 20px;
+        line-height: 26px;
+    }
+    .clinicDiv img{
+        width: 360px;
+    }
+
+    .clinicDiv p{
+        font-size: 16px;
+        margin-top: 22px;
+        line-height: 22px;
+    }
+
+    .clinicDiv p br{
+        display: none;
+    }
+
+    .bookleftdivContent{
+        display: block;
+        padding-left: 0;
+        padding: 0 5%;
+        margin-top: 80px;
+        .bookleftdiv{
+            margin-right: 0;
+        }
+        .bookrightdiv{
+            margin-top: 80px;
+            text-align: center;
+            .name{
+                text-align: left;
+            }
+            img{
+                width: 100%;
+            }
+        }
+        
+    }
+
+    // 오시는길
+    .dotab{
+        width: 100%;
+        margin-top: 50px;
+        li{
+            width: 50%;
+            button{
+                width: 100%;
+            }
+        }
+    }
+    .academyconflexDiv{
+        display: block;
+    }
+    .academyconflexDiv .contdiv{
+        margin-right: 0;
+        padding: 0;
+    }
+
+    .introtabconDiv .tidiv .bigp{
+        font-size: 22px;
+    }
+
+    .introtabconDiv .tidiv .smp{
+        width: 100%;
+        font-size: 16px;
+        line-height: 20px;
+    }
+    .introtabconDiv .infodiv ul li{
+        display: flex;
+        justify-content: space-between;
+    }
+    .blockli{
+        display: block !important;
+    }
+    .introtabconDiv .infodiv ul li .sp01{
+        width: auto;
+    }
+
+    // 교재연구소
+    .bookcontitute-flex{
+        flex-direction: column;
+        div{
+            text-align: center;
+        }
+    }
+    .bookcontitute{
+        margin-top: 50px;
+    }
+    .bookcontitute .bookcontitute-flex img{
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    // 관리형독서실
+    .freeswiper .swiper-slide img{
+        width: 100%;
+    }
+
+    // 관리시스템
+    .systeminfodiv{
+        margin-left: 0;
+        img{
+            width: 100%;
+        }
+    }
+    .systemcontituteDiv h3{
+        font-size: 22px;
+        line-height: 30px;
+    }
+
+    .systemcontituteDiv .imgbox{
+        margin-top: 22px;
+    }
+
+    .systemcontituteDiv img{
+        width: 100%;
+    }
+
+    // 공부법영상
+    .videoinfodiv{
+        width: 100%;
+    }
+    .videoinfodiv h3{
+        font-size: 24px;
+    }
+
+    // 개념수업
+    .conceptUl{
+        flex-direction: column;
+        gap: 30px;
+    }
+    .conceptballdiv{
+        margin-top: 50px;
+    }
+
+    // 문제풀이수업
+    .solvingul li{
+        width: 100%;
+    }
+
+    // 클리닉
+    .clinicDiv{
+        flex-direction: column;
+        .oneh3, .onime{
+            margin-top: 20px;
+        }
+    }
+
+    // 내신,수능관리
+    .bookleftdiv h4{
+        font-size: 16px;
+    }
+    .bookleftdiv ul li{
+        font-size: 16px;
+        line-height: 24px;
+    }
+    .bookrightdiv .name{
+        right: 2%;
+    }
+
+    .bookrightdiv .name p{
+        font-size: 15px;
+    }
+    .bookrightdiv .name h5{
+        font-size: 16px;
+        margin-top: 3px;
+    }
+    .bookleftdiv .subp02 br{
+        display: none;
+    }
+
+    // 입학
+    .entrancediv{
+        .academyconflexDiv .infodiv2 .conDiv{
+            display: block;
+            width: 100%;
+        }
+        .roaddiv{
+            margin-top: 0;
+            .bigp{
+                font-size: 24px;
+            }
+        }
+
+        .mapdiv .roaddiv ul li{
+            margin-right: 0;
+        }
+    }
+
+    .academyconflexDiv .infodiv2 .conDiv ul li:nth-child(1){
+        margin-top: 20px;
+    }
+
+    .academyconflexDiv .infodiv2 .conDiv ul li span br{
+        display: none;
+    }
+
+    .mapdiv{
+        margin-top: 50px;
+        padding-top: 50px;
+    }
+
+    .mapdiv .roaddiv .linkdiv{
+        flex-direction: column;
+        gap: 10px;
+    }
+    .mapdiv .roaddiv .linkdiv .linka{
+        width: 100%;
+    }
+
+    .academyconflexDiv .infodiv2 .stepdiv .span02{
+        line-height: 32px;
+    }
+
+}
+
+
+

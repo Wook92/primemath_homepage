@@ -1,0 +1,1323 @@
+@import url('https://fonts.cdnfonts.com/css/times-new-roman');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+@import url('https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@700;800&family=Aboreto&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Racing+Sans+One&display=swap');
+
+@font-face {
+    font-family: 'ChosunSm';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.1/ChosunSm.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'GmarketSansMedium';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+* {
+    font-family: 'Pretendard', sans-serif !important;
+    -webkit-font-smoothing: antialiased; /* 웹킷 기반 브라우저 */
+    -moz-osx-font-smoothing: grayscale; /* macOS 전용 */
+    box-sizing: border-box;
+    letter-spacing: -0.3px;
+}
+
+.racing-sans-one-regular {
+    font-family: "Racing Sans One", serif !important;
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+body,html{
+    height: 100%;
+}
+
+
+.bg{
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+p, span, li{
+    word-break: keep-all;
+}
+
+table{
+    table-layout: fixed;
+    width: 100%;
+}
+
+
+.disnone{
+    display: none !important;
+}
+
+.w100{
+    width: 100%;
+}
+
+.w1420{
+    max-width: 1420px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.fp-watermark{
+    display: none !important;
+}
+
+body:not(.fp-responsive) .fp-overflow{
+    max-height: none !important;
+    overflow-y: unset !important;
+}
+
+// 헤더
+/* ---------------------------------------------------------- */
+.headerinnerwrap{
+    position:fixed; 
+    top:0px; 
+    left:0px; 
+    width:100%; 
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index:9999; 
+    background-color:transparent; 
+    transition:var(--transition-custom); 
+    transition-property:background-color;
+    background-color: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    padding-left: 80px;
+    padding-right: 80px;
+}
+
+.headerinner{
+    position: relative;
+    z-index: 999;
+}
+.headerlogin{
+    position: relative;
+    z-index: 999;
+}
+
+.gnb-overlay-bg{position:fixed; top:0; left:0; width:100%; height:100%; visibility:hidden; opacity:0;/*  background:rgba(0,0,0,0.5); */ z-index:9997;  transition:var(--transition-custom); }	/* gnb overlay BG */
+.gnb-overlay-bg.open{visibility:visible; opacity:1.0;}
+.total-menu{
+    position:absolute; 
+    text-align:center; 
+    top:32px; 
+    left:0px;
+    width:100%;
+    z-index:99;
+}
+.total-menu > ul{display:inline-block;}
+.total-menu > ul > li{position:relative; float:left; word-break:keep-all;}
+.total-menu > ul > li > a{
+	position:relative; 
+    z-index:100; display:block; 
+    padding:0 2.5rem; 
+    text-align:center;
+    color:#222222; 
+    font-size:18px;
+    letter-spacing:-0.010em; 
+    font-weight:600; 
+    transition: all 0.5s;
+}
+.total-menu > ul > li > a:hover,
+.total-menu > ul > li > a:focus,
+.total-menu > ul > li.on > a{color:var(--main-color);}
+
+/* GNB :: 2차 전체메뉴 */
+.gnbbg02{
+	overflow:hidden; 
+	position:absolute; 
+	left:0; top:0px; 
+	width:100%; 
+	height:0; 
+	background: rgba(255,255,255,0.9); 
+	z-index:98;
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	transition:height 0.3s ease-in-out, opacity 0.2s ease-in-out;
+}
+/* #gnbBg:after{position:absolute; top:var(--header-height); width:100%; left:0; height:1px; background-color:#ddd; content:"";} */
+.total-menu > ul > li .gnb-2dep{
+	position:absolute; 
+	top:var(--header-height); 
+	left:0px; 
+	z-index:99;
+	width:100%; 
+	text-align:left; 
+	opacity:0;filter:Alpha(opacity=0);
+	height:0;
+    transition: all 0.2s 0s;
+	transition-delay: 0s;
+	visibility:hidden;
+}
+.total-menu > ul > li:hover .gnb-2dep:before {width:100%; left:0;}
+.total-menu > ul > li .gnb-2dep ul{padding-bottom: 10px; text-align: center;}
+.total-menu > ul > li .gnb-2dep ul li{position:relative;}
+.total-menu > ul > li .gnb-2dep ul li a{ 
+    display:block;  
+    padding: 15px 11px; 
+    color:#2e2e2e; 
+    font-size:16px; 
+    letter-spacing:-0.1px; 
+    font-weight:400; 
+    line-height:20px; 
+    transition: color 0.2s linear;
+}
+
+.total-menu > ul > li .gnb-2dep ul li a:hover{color:#175fe8;}
+.licolor > a:nth-child(1){
+    color: #175fe8;
+    transition: color 0.2s linear;
+}
+/* GNB :: 2차메뉴 Over (높이변경) */
+.open55{height:370px; box-shadow: 0 20px 20px rgba(2,42,118,0.05);}
+.clearfix.cibal li .gnb-2dep{
+	height:370px; 
+    opacity:1.0;
+    filter:Alpha(opacity=100);
+	visibility:visible;
+    transition: height 0.5s ease-in-out, opacity 0.5s ease-in-out 0.2s;
+    padding-top: 30px;
+}
+
+.clearfix.cibal > li > a{
+    padding: 0 4rem; 
+}
+/* ---------------------- */
+.headerinner .logoimg{
+    height: 40px;
+}
+
+
+//푸터
+.footer{
+    width: 100%;
+    margin-top: 140px;
+}
+
+.footer-top{
+    width: 100%;
+    background-color: #1A1A1A;
+    display: flex;
+    align-self: center;
+    justify-content: space-between;
+    padding: 25px 240px;
+
+    ul li a{
+        font-size: 16px;
+        color: #fff;
+    }
+
+    .footer-top-left,
+    .footer-top-right{
+        display: flex;
+        align-items: center;
+    }
+
+    .footer-top-left li{
+        margin-right: 60px;
+    }
+
+    .footer-top-right li{
+        margin-right: 30px;
+    }
+
+    .footer-top-left li:last-child,
+    .footer-top-right li:last-child{
+        margin-right: 0;
+    }
+}
+
+.footer-bottom{
+    display: flex;
+    align-self: center;
+    justify-content: space-between;
+    padding: 50px 240px;
+
+    .footer-bottom-left ul{
+        display: flex;
+        align-items: center;
+        margin-top: 22px;
+    }
+
+    ul li{
+        font-size: 14px;
+    }
+
+    .bar{
+        width: 1px;
+        height: 10px;
+        background-color: #E3E3E3;
+        margin: 0 8px;
+    }
+
+    .copyright{
+        font-size: 14px;
+        color: #7E7E7E;
+        margin-top: 12px;
+    }
+}
+
+.footer-bottom-right{
+
+    padding-top: 30px;
+
+    p{
+        font-size: 30px;
+        font-weight: 600;
+    }
+
+    ul{
+        display: flex;
+        margin-top: 15px;
+    }
+
+    ul li{
+        font-size: 14px;
+        color: #7E7E7E;
+        margin-right: 20px;
+    }
+}
+
+
+// 사이드메뉴
+.offcanvas{
+    --bs-offcanvas-width:100%;
+    .offcanvas-header{
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 0;
+    }
+
+    .offcanvas-body{
+        overflow-y: unset;
+        padding: 0;
+
+        .flexoff{
+            display: flex;
+            align-items: center;
+
+            .off-bg {
+                width: 30%;
+                height: 100vh;
+                img{
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+            .right{
+                width: 70%;
+                padding-left: 140px;
+                .logo{
+                    height: 48px;
+                }
+
+                .bigul > li{
+                    display: flex;
+                    align-items: center;
+                    margin-top: 58px;
+
+                    p{  
+                        width: 220px;
+                        font-size: 24px;
+                        font-weight: 600;
+                    }
+
+                    ul{
+                        display: flex;
+                        align-items: center;
+                        li{
+                            font-size: 18px;
+                            margin-right: 60px;
+                            a{
+                                color: #636363;
+                                font-weight: 500;
+                                transition: all 0.3s;
+                            }
+                            a:hover{
+                                color: #082C6B;
+                            }
+                        }
+                        li:last-child{
+                            margin-right: 0;
+                        }
+                    }
+                }
+                .bigul > li:nth-child(1){
+                    margin-top: 120px;
+                }
+            }
+        }
+    }
+}
+
+
+// ------------------------------------------------
+.contentWrap{
+    // padding-top: 80px;
+}
+.contentBanner{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bannertextDiv{
+    text-align: center;
+    p{
+        font-family: 'ChosunSm' !important;
+        color: #fff;
+        font-size: 27px;
+        margin-bottom: 15px;
+    }
+
+    h2{
+        font-size: 55px;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    h4{
+        margin-top: 30px;
+        font-size: 22px;
+        font-weight: 300;
+        color: #fff;
+    }
+}
+
+.titlediv{
+    text-align: center;
+    margin-top: 80px;
+    .p01{
+        font-size: 18px;
+        color: #0066FF;
+        font-weight: 600;
+    }
+    h3{
+        font-size: 26px;
+        font-weight: 600;
+        margin-top: 12px;
+    }
+
+    .p03{
+        width: 920px;
+        margin: 0 auto;
+        font-size: 19px;
+        line-height: 30px;
+        margin-top: 42px;
+        font-weight: 400;
+        span{
+            color: #1F57AC;
+            font-weight: 600;
+        }
+    }
+}
+
+
+.bannerdiv{
+    height: 400px;
+    margin-top: 80px;
+}
+
+
+// 탭
+.dotab{
+    width: 675px;
+    margin-top: 100px;
+    li{
+        button{
+            width: 140px;
+            font-weight: 500;
+            font-size: 18px;
+            color: #AFAFAF;
+            border: none !important;
+            padding-bottom: 10px;
+        }
+        button:hover{
+            color: #131415;
+        }
+
+        .nav-link.active{
+            border-bottom: 2px solid #131415 !important;
+        }
+    }
+}
+
+.introtabconDiv{
+    .tidiv{
+        margin-top: 50px;
+        .bigp{
+            font-weight: 700;
+            font-size: 44px;
+        }   
+        .smp{
+            width: 400px;
+            font-weight: 300;
+            font-size: 18px;
+            line-height: 26px;
+            color: #828282;
+            margin-top: 28px;
+        }
+    }
+
+    .infodiv{
+        margin-top: 60px;
+        .tidiv{
+            display: flex;
+            align-items: center;
+            span{
+                font-size: 22px;
+                font-weight: 600;
+                margin-left: 10px;
+            }
+        }
+        ul{
+            li{
+                margin-top: 24px;
+                span{
+                    font-size: 18px;
+                    color: #5a5a5a;
+                    font-weight: 400;
+                }
+                .sp01{
+                    display: inline-block;
+                    width: 210px;
+                    font-weight: 700;
+                    color: #131415;
+                }
+
+                .subp{
+                    margin-top: 24px;
+                    font-size: 16px;
+                    line-height: 22px;
+                    color: #363636;
+                    font-weight: 300;
+                }
+            }
+        }
+    }
+}
+
+
+
+// 학원안내 - 교습법
+.method_banner{
+    background-image: url("/images/method_banner.png");
+    height: 589px;
+}
+
+.methodtediv{
+    display: flex;
+    align-items: center;
+    margin-top: 40px;
+
+    .whitebox{
+        position: relative;
+        background-color: #FFFFFF;
+        width: 430px;
+        padding: 30px 20px;
+        border-radius: 12px;
+
+        .spandiv{
+            .span01{
+                font-size: 30px;
+                font-weight: 700;
+                display: inline-block;
+                margin-right: 3px;
+            }
+
+            .span02{
+                font-size: 18px;
+                font-weight: 500;
+                color: #505050;
+            }
+        }
+
+        .bar{
+            width: 100%;
+            height: 1px;
+            background-color: #D9D9D9;
+            margin: 20px 0;
+        }
+
+        ul{
+            li{
+                font-size: 16px;
+                color: #505050;
+            }
+            li:nth-child(2){
+                margin-top: 12px;
+            }
+        }
+
+        .method_han{
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+    }
+
+    .whitebox01{
+        margin-right: 20px;
+    }
+}
+
+
+// 학원안내 - 대표원장소개
+.director_banner{
+    background-image: url("/images/director_banner.png");
+}
+
+.directordiv{
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 720px;
+}
+
+.directordiv {
+    .bluebg{
+        position: relative;
+        width: 44%;
+        height: 720px;   
+        background-color: #232E77;
+    
+        .directorimg{
+            position: absolute;
+            right: -218px;
+            bottom: -2px;
+        }
+    
+        .directorname{
+            position: absolute;
+            right: 140px;
+            top: 234px;
+    
+            p{
+                color: #fff;
+            }
+    
+            .p01{
+                font-size: 20px;
+                font-family: "ChosunSm" !important;
+            }
+    
+            .p02{
+                font-weight: 700;
+                font-size: 26px;
+                margin-top: 13px;
+            }
+        }
+    }
+
+    .whitebg{
+        padding-top: 130px;
+        padding-left: 120px;
+        .methodbigp{
+            font-size: 32px;
+            line-height: 42px;
+            font-family: "ChosunSm" !important;
+    
+            span{
+                font-size: 32px;
+                font-family: "ChosunSm" !important;
+                color: #1F57AC;
+            }
+        }
+
+        .careerdiv{
+            padding-left: 160px;
+            padding-top: 80px;
+            .name{
+                font-size: 22px;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                .circle{
+                    display: inline-block;
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50px;
+                    background-color: #484848;
+                    margin-right: 8px;
+                }
+            }
+
+            .div02{
+                margin-top: 30px;
+            }
+
+            ul{
+                li{
+                    font-size: 18px;
+                    font-weight: 300;
+                    color: #464646;
+                    margin-top: 16px;
+                }
+            }
+        }
+    }
+
+}
+
+.directorswiperdiv{
+    max-width: 1420px;
+    margin: 0 auto;
+    position: relative;
+
+    .directorswiper{
+        max-width: 1420px;
+        overflow: hidden;
+        margin: 0 auto;
+        margin-top: 40px;
+    }
+    
+    .directro-swiwrap{
+        .swiper-slide{
+            text-align: center;
+            img{
+                width: 100%;
+                border-radius: 14px;
+                border: 1px solid #dadada;
+            }
+    
+            p{
+                margin-top: 10px;
+                color: #575757;
+            }
+        }
+    }
+
+    .swiper-button-prev {
+        width: 40px !important;
+        height: 40px !important;
+        left: -70px;
+        background-image: url("/images/swi-prev.png");
+        background-size: contain;
+    }
+    .swiper-button-next {
+        width: 40px !important;
+        height: 40px !important;
+        right: -70px;
+        background-image: url("/images/swi-next.png");
+        background-size: contain;
+    }
+    .swiper-button-prev:after,
+    .swiper-button-next:after {
+        content: "";
+    }
+}
+
+// 학원안내 - 강사진소개
+.teacher_banner{
+    background-image: url("/images/teacher_banner.png");
+}
+
+.teacherlist-ul{
+    margin: 0 auto;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+
+    li{
+        margin-top: 30px;
+        .p01{
+            font-size: 18px;
+            font-weight: 500;
+            margin-top: 18px;
+        }
+        .p02{
+            font-size: 15px;
+            color: #7e7e7e;
+            margin-top: 10px;
+        }
+    }
+}
+
+// 학원안내 - 지점소개 및 오시는길
+.academy_banner{
+    background-image: url("/images/academy_banner.png");
+}
+
+.academyconflexDiv{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .contdiv{
+        padding-left: 30px;
+    }
+
+    .imgdiv{
+        padding-right: 30px;
+    }
+}
+
+.mapdiv{
+    border-top: 2px solid #131313;
+    margin-top: 66px;
+    padding-top: 66px;
+
+
+    .roaddiv{
+        .bigp{
+            font-size: 30px;
+            font-weight: 700;
+            margin-top: 30px;
+        }
+
+        ul{
+            display: flex;
+            margin-top: 24px;
+            li{
+                margin-right: 45px;
+                font-weight: 300;
+                color: #363636;
+                span{
+                    font-weight: 500;
+                    color: #414141;
+                }
+            }
+        }
+
+        .linkdiv{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 38px;
+            .linka{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 240px;
+                height: 52px;
+                border: 2px solid #131415;
+                transition: all 0.3s;
+                span{
+                    margin-left: 10px;
+                }
+            }
+
+            .linka:hover{
+                background-color: #131415;
+                color: #fff;
+            }
+        }
+
+    }
+}
+
+
+// 학 - 프리미엄 컨텐츠
+.content_banner{
+    background-image: url("/images/content_banner.png");
+}
+
+// 학 - 프라임수학 교재연구소
+.book_banner{
+    background-image: url("/images/book_banner.png");
+}
+
+.bookFlexdivwrap{
+    margin-top: 30px;
+}
+
+.bookFlexdiv{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    li{
+        margin-top: 30px;
+
+        .p01{
+            font-size: 17px;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .p02{
+            font-size: 15px;
+            color: #7e7e7e;
+            margin-top: 10px;
+        }
+    }
+}
+
+.bookcontitute{
+    margin-top: 100px;
+    padding-top: 20px;
+    width: 100%;
+    height: 800px;
+    background-image: url("/images/bookcontitute.png");
+
+    .titlediv{
+        .p01{
+            color: #52F3FF !important;
+        }
+        h3{
+            color: #fff !important;
+        }
+    }
+
+    .bookcontitute-flex{
+        margin-top: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 90px;
+    }
+}
+
+
+// 습 - 관리형 독서실
+.studyroom_banner{
+    background-image: url("/images/studyroom_banner.png");
+}
+
+.studyroom-p03{
+    width: 1020px !important;
+}
+
+.freeswiper{
+    max-width: 1012px;
+    margin: 0 auto;
+    margin-top: 50px;
+    overflow: hidden;
+    
+    .swiper-slide{
+        img{
+            border-radius: 15px;
+        }
+    }
+}
+
+.studyroomswiperdiv .swiper-button-prev{
+    left: 120px !important;
+}
+.studyroomswiperdiv .swiper-button-next{
+    right: 120px !important;
+}
+
+
+// 습 - 관리시스템
+.system_banner{
+    background-image: url("/images/system_banner.png");
+}
+
+.system-p03{
+    width: 670px !important;
+}
+
+.systeminfodiv{
+    text-align: center;
+    margin-left: -80px;
+    margin-top: 60px;
+}
+
+.systemcontitute{
+    width: 100%;
+    height: 890px;
+    background-image: url("/images/systemcontitute.png");
+    margin-top: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.systemcontituteDiv{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .div01{
+        margin-right: 80px;
+    }
+
+    .div02{
+        margin-right: 80px;
+    }
+
+    .p01{
+        font-size: 18px;
+        font-weight: 500;
+        color: #6DDFFF;
+    }
+
+    h3{
+        color: #fff;
+        font-size: 36px;
+        line-height: 48px;
+        font-weight: 700;
+        margin-top: 14px;
+    }
+
+    .p03{
+        font-size: 16px;
+        line-height: 26px;
+        color: #E6E7E7;
+        font-weight: 300;
+        margin-top: 26px;
+    }
+
+    img{
+        border-radius: 10px;
+    }
+}
+
+.systemcontituteDiv:nth-child(2){
+    margin-top: 100px;
+}
+
+
+// 습 - 공부법영상
+.video_banner{
+    background-image: url("/images/video_banner.png");
+}
+
+.youtubediv{
+    text-align: center;
+    margin-top: 50px;
+}
+
+.videoinfodiv{
+    width: 854px;
+    margin: 0 auto;
+    margin-top: 20px;
+
+    .badge{
+        font-size: 16px;
+        border: 1px solid #BCBCBC;
+        color: #6D6D6D;
+        padding: 7px 12px;
+        padding-top: 8px;
+        font-weight: 400;
+        border-radius: 5px;
+    }
+    h3{
+        font-size: 30px;
+        font-weight: 700;
+        margin-top: 8px;
+    }
+
+    .seediv{
+        margin-top: 14px;
+    }
+
+    ul{
+        display: flex;
+        align-items: center;
+        li{
+            display: flex;
+            align-items: center;
+            color: #909090;
+            margin-right: 8px;
+            font-weight: 300;
+        }
+    }
+}
+
+// 습 - 중등 로드맵
+.roadmap_banner{
+    background-image: url("/images/roadmap_banner.png");
+}
+.roaddiv{
+    margin-top: 50px;
+}
+
+// 수업구성성 - 개념수업
+.concept_banner{
+    background-image: url("/images/concept_banner.png");
+}
+
+.conceptUl{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0px;
+    margin-top: 70px;
+    li{
+        div{
+            text-align: center;
+        }
+        img{
+            border-radius: 15px;
+            width: 90%;
+        }
+        p{
+            text-align: center;
+            color: #6C6C6C;
+            margin-top: 10px;
+        }
+    }
+}
+
+.conceptballdiv{
+    text-align: center;
+    margin-top: 140px;
+}
+
+// 수업구성 - 문제풀이 수업
+.solving_banner{
+    background-image: url("/images/solving_banner.png");
+}
+
+.solvingul{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 80px;
+    gap: 100px;
+
+    li{
+        width: calc(100% - 50px);
+        h4{
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 14px;
+        }
+        p{
+            font-size: 16px;
+            line-height: 22px;
+            font-weight: 300;
+            color: #242424;
+            margin-top: 6px;
+        }
+    }
+
+    .arrowdiv,
+    .plusdiv{
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+
+    .solving-img-arrow{
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: -84px;
+    }
+}
+
+// 수업구성 - 클리닉
+.clinic_banner{
+    background-image: url("/images/clinic_banner.png");
+}
+
+.clinincContent{
+    margin-top: 70px;
+}
+
+.clinicDiv{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    h3{
+        font-size: 32px;
+        line-height: 42px;
+        font-weight: 700;
+        span{
+            color: #FF3D3D;
+        }
+    }
+    p{
+        font-size: 18px;
+        font-weight: 300;   
+        color: #242424;
+        margin-top: 30px;
+        line-height: 26px;
+    }
+    img{
+        border-radius: 15px;
+    }
+
+    .clinicDiv-leftimg{
+        margin-right: 48px;
+    }
+}
+
+.clinicDiv-right{
+    margin-top: 90px;
+    h3, p{
+        text-align: right;
+    }
+
+    .clinicDiv-rightimg{
+        margin-left: 48px;
+    }
+}
+
+
+// 수업구성 -  내신대비반
+.exam_banner{
+    background-image: url("/images/exam_banner.png");
+}
+
+.bookleftdivContent{
+    display: flex;
+    justify-content: center;
+    padding-left: 238px;
+    margin-top: 130px;
+}
+
+.bookleftdiv{
+    margin-right: 120px;
+    > div{
+        margin-top: 50px;
+    }
+    > div:nth-child(1){
+        margin-top: 0;
+    }
+    h4{
+        display: inline-block;
+        font-size: 18px;
+        font-weight: 400;
+        color: #fff;
+        padding: 5px 14px;
+        border-radius: 50px;
+        background-color: #121D54;
+    }
+    ul{
+        margin-top: 16px;
+        li{
+            font-size: 18px;
+            margin-top: 10px;  
+        }
+    }
+
+    .subp{
+        font-weight: 300;
+        font-size: 18px;
+        color: #5E5E5E;
+    }
+    .subp02{
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 700;
+        margin-top: 10px;
+        span{
+            color: #FF5233;
+        }
+    }
+}
+
+.bookrightdiv{
+    position: relative;
+    .name{
+        position: absolute;
+        top: -22px;
+        right: 167px;
+        p{
+            font-size: 18px;
+            font-weight: 300;
+            color: #5E5E5E;   
+        }
+        h5{
+            font-weight: 700;
+            font-size: 22px;
+            margin-top: 7px;
+        }
+    }
+}
+
+
+// 수업구성 - 수능대비반
+.cast_banner{
+    background-image: url("/images/cast_banner.png");
+}
+
+
+// 입학 
+.entrance_banner{
+    background-image: url("/images/entrance_banner.png");
+}
+
+.academyconflexDiv{
+    .contdiv{
+        margin-right: 60px;
+    }
+    .infodiv2{
+        .stepdiv{
+            .span01{
+                display: inline-block;
+                font-size: 14px;
+                color: #fff;
+                background-color: #082C6B;
+                border-radius: 4px;
+                padding: 5px 7px;
+            }
+            .span02{
+                font-size: 18px;
+                font-weight: 700;
+            }
+        }
+
+        .conDiv{
+            display: flex;
+            align-items: flex-start;
+            margin-top: 25px;
+            width: 680px;
+            .stepdivTitle{
+                display: flex;
+                align-items: center;
+                width: 180px;
+                margin-right: 30px;
+                span{
+                    display: inline-block;
+                    font-weight: 700;
+                    margin-left: 8px;
+                }
+            }
+
+            ul{
+                li{
+                    display: flex;
+                    align-items: flex-start;
+                    margin-top: 10px;
+                    font-size: 16px;
+                    line-height: 24px;
+                    font-weight: 300;
+                    .circlebox{
+                        padding-top: 10px;
+                    }
+                    .circle{
+                        display: block;
+                        width: 3px;
+                        height: 3px;
+                        background-color: #424242;
+                        border-radius: 50px;
+                        margin-right: 7px;
+                    }
+                    .bospan{
+                        font-weight: 700;
+                    }
+                }
+                li:nth-child(1){
+                    margin-top: 0;
+                }
+            }
+        }
+    }
+
+    .infodiv2-first{
+        margin-top: 50px;
+    }
+
+}
