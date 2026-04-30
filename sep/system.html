@@ -8,13 +8,6 @@
     <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
-    <!-- fullpage.js CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/3.1.2/fullpage.min.css">
-    <!-- -- -->
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-    />
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/media.css">
@@ -25,12 +18,100 @@
     <script src="https://code.iconify.design/iconify-icon/2.0.0/iconify-icon.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="/js/script.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-    <!-- fullpage.js JavaScript (jQuery 필요 없이 순수 JS 버전) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/3.1.2/fullpage.min.js"></script>
-
     <title>프라임수학</title>
+    <style>
+        .app-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 80px;
+            padding: 90px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .app-section.reverse {
+            flex-direction: row-reverse;
+        }
+        .app-section__text {
+            flex: 1;
+            min-width: 0;
+        }
+        .app-section__text .label {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2563EB;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .app-section__text h3 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #111827;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+        .app-section__text p {
+            font-size: 16px;
+            color: #4B5563;
+            line-height: 1.8;
+        }
+        .app-section__img {
+            flex: 0 0 auto;
+            width: 420px;
+        }
+        .app-section__img img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.13);
+            border: 1px solid #E5E7EB;
+        }
+        .section-divider {
+            width: 100%;
+            height: 1px;
+            background: #F3F4F6;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .app-intro {
+            text-align: center;
+            padding: 70px 20px 10px;
+        }
+        .app-intro .p01 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2563EB;
+            letter-spacing: 0.06em;
+            margin-bottom: 14px;
+        }
+        .app-intro h3 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 18px;
+        }
+        .app-intro p {
+            font-size: 17px;
+            color: #6B7280;
+            line-height: 1.75;
+        }
+        @media (max-width: 900px) {
+            .app-section, .app-section.reverse {
+                flex-direction: column;
+                gap: 40px;
+                padding: 60px 24px;
+            }
+            .app-section__img {
+                width: 100%;
+            }
+            .app-section__text h3 {
+                font-size: 24px;
+            }
+            .app-intro h3 {
+                font-size: 26px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -40,87 +121,103 @@
     <!-- 헤더연결 -->
     <div class="head"></div>
 
-
     <!-- 컨텐츠 -->
     <div class="contentWrap">
 
         <!-- 배너 -->
         <div class="contentBanner system_banner bannerdiv bg">
-
             <div>
                 <div class="bannertextDiv">
                     <p>"철저한 관리"</p>
                     <h2>관리시스템</h2>
-                    <h4>체계적인 관리 시스템으로 학생 한 명, 한 명 철저히 케어합니다.</h4>
+                    <h4>체계적인 앱 관리 시스템으로 학생 한 명, 한 명 철저히 케어합니다.</h4>
                 </div>
             </div>
-
         </div>
 
-        <!-- 내용 -->
-        <div class="w1420">
-            <div class="titlediv">
-                <p class="p01">System</p>
-                <h3>선생님들이 직접 만든 오답노트</h3>
-                <p class="p03 system-p03">
-                    오답노트를 선생님들께서 직접 만들어주어 학생들이 틀리지 않을 때까지 반복해줍니다. 
-                    체계적인 피드백과 맞춤형 학습으로 완벽한 이해를 돕습니다.
+        <!-- 인트로 -->
+        <div class="app-intro">
+            <p class="p01">App Management</p>
+            <h3>프라임수학 전용 앱으로<br>언제 어디서나 학습을 관리합니다</h3>
+            <p>숙제 출제부터 출결 알림까지, 학원과 가정이 하나로 연결되는<br>스마트한 관리 시스템을 경험해보세요.</p>
+        </div>
+
+        <!-- 기능 1: 숙제 관리 -->
+        <div class="app-section">
+            <div class="app-section__text">
+                <p class="label">01 · Homework</p>
+                <h3>요일별 숙제를<br>달력으로 한눈에</h3>
+                <p>
+                    선생님이 수업별로 숙제를 직접 출제하면<br>
+                    학생은 달력을 통해 날짜별 숙제를 손쉽게 확인할 수 있습니다.<br>
+                    마감 기한 알림으로 숙제 누락 없이 꼼꼼하게 관리됩니다.
                 </p>
             </div>
-
-            <div class="systeminfodiv">
-                <img src="/images/system-info.png" alt="인포그래픽">
+            <div class="app-section__img">
+                <img src="/images/system-01.png" alt="숙제 달력 관리">
             </div>
-
         </div>
 
-        <!-- 북 -->
-        <div class="systemcontitute bg">
-            <div>
-                <div class="systemcontituteDiv">
-                    <div class="div01">
-                        <p class="p01">Homework system</p>
-                        <h3>
-                            나의 숙제 제출현황과 완성도를<br>
-                            실시간으로 확인해보세요.
-                        </h3>
-                        <p class="p03">
-                            숙제 제출 여부부터 정확한 채점까지! 우리만의 스마트 관리 시스템으로 <br>
-                            학생들의 학습 습관을 철저하게 체크합니다.
-                        </p>
-                    </div>
-                    <div class="imgbox">
-                        <img src="/images/systemcontitute01.png" alt="숙제 완성도">
-                    </div>
-                </div>
+        <div class="section-divider"></div>
 
-                <div class="systemcontituteDiv">
-                    <div class="div02 imgbox">
-                        <img src="/images/systemcontitute02.png" alt="숙제 완성도">
-                    </div>
-                    <div>
-                        <p class="p01">Clinic system</p>
-                        <h3>
-                            지금 클리닉을 신청하여<br>
-                            자신의 성적을 향상시키세요!
-                        </h3>
-                        <p class="p03">
-                            매주 이전 수업 내용을 평가하여 본인의 성적과 평균을 비교하며 현재 위치를 파악!<br>
-                            또한, 풀이 과정 개별 첨삭을 통해 구체적인 피드백까지 제공합니다.
-                        </p>
-                    </div>
-                </div>
+        <!-- 기능 2: 숙제 검사 -->
+        <div class="app-section reverse">
+            <div class="app-section__text">
+                <p class="label">02 · Homework Check</p>
+                <h3>사진 제출 후<br>선생님이 직접 완성도를 평가</h3>
+                <p>
+                    학생이 숙제를 사진으로 찍어 제출하면<br>
+                    선생님이 완성도를 직접 평가하고 피드백을 남겨드립니다.<br>
+                    정확한 채점과 개별 첨삭으로 실력을 확실히 향상시킵니다.
+                </p>
+            </div>
+            <div class="app-section__img">
+                <img src="/images/system-02.png" alt="숙제 검사 및 완성도 평가">
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- 기능 3: 수업 영상 -->
+        <div class="app-section">
+            <div class="app-section__text">
+                <p class="label">03 · Class Video</p>
+                <h3>수업 영상으로<br>집에서 다시 복습</h3>
+                <p>
+                    선생님이 수업 영상을 앱에 직접 업로드합니다.<br>
+                    학생은 집에서 언제든 다시 시청하며 수업 내용을 복습할 수 있어<br>
+                    이해도를 높이고 학습 공백을 줄일 수 있습니다.
+                </p>
+            </div>
+            <div class="app-section__img">
+                <img src="/images/system-03.png" alt="수업 영상 복습">
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- 기능 4: 출결 현황 -->
+        <div class="app-section reverse" style="margin-bottom: 60px;">
+            <div class="app-section__text">
+                <p class="label">04 · Attendance</p>
+                <h3>출결 현황을 실시간으로<br>학부모에게 전달</h3>
+                <p>
+                    등원 시 등원 문자, 지각 시 지각 문자가 학부모님께 즉시 발송됩니다.<br>
+                    월별 출결 달력으로 출석·지각·하원 이력을 한눈에 확인할 수 있어<br>
+                    안심하고 자녀의 학원 생활을 파악할 수 있습니다.
+                </p>
+            </div>
+            <div class="app-section__img">
+                <img src="/images/system-04.png" alt="출결 현황 관리">
             </div>
         </div>
 
     </div>
 
-
 </div>
 
 <!-- 푸터연결 -->
 <div class="footer" style="margin-top: 0;"></div>
-
 
 </body>
 
