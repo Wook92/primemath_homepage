@@ -83,13 +83,13 @@
   font-weight: 600;
   color: #082C6B;
 }
-#fullpage .sectiondiv .left h2 {
+#fullpage .sectiondiv .left :is(h1, h2) {
   font-size: 58px;
   color: #161616;
   font-weight: 800;
   margin-top: 12px;
 }
-#fullpage .sectiondiv .left h2 span.dot {
+#fullpage .sectiondiv .left :is(h1, h2) span.dot {
   display: inline-block;
   margin-left: 6px;
   font-size: 60px;

@@ -384,7 +384,7 @@ body:not(.fp-responsive) .fp-overflow{
         margin-bottom: 15px;
     }
 
-    h2{
+    :is(h1, h2){
         font-size: 55px;
         font-weight: 700;
         color: #fff;

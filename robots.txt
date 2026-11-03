@@ -1,15 +1,31 @@
 User-agent: Googlebot
-Allow: /
-
 User-agent: Yeti
-Allow: /
-
 User-agent: *
+Disallow: /account
+Disallow: /accounts
+Disallow: /admin
+Disallow: /administrator
+Disallow: /api
+Disallow: /auth
+Disallow: /checkout
+Disallow: /dashboard
+Disallow: /login
+Disallow: /logout
+Disallow: /member
+Disallow: /members
+Disallow: /my-page
+Disallow: /mypage
+Disallow: /payment
+Disallow: /payments
+Disallow: /private
+Disallow: /profile
+Disallow: /profiles
+Disallow: /register
+Disallow: /settings
+Disallow: /signin
+Disallow: /signup
+Disallow: /user
+Disallow: /users
 Allow: /
-Disallow: /admin/
-Disallow: /login/
-Disallow: /member/
-Disallow: /mypage/
-Disallow: /private/
 
 Sitemap: https://prime-mathematics.com/sitemap.xml

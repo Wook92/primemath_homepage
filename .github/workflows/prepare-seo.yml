@@ -1,0 +1,47 @@
+name: Prepare public SEO pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - '**/*.css'
+      - '**/*.js'
+      - 'generate_seo.py'
+      - 'seo_html.py'
+      - 'tests/**'
+      - '.github/workflows/prepare-seo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prepare-seo-main
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Generate static navigation, metadata and sitemap
+        run: python3 generate_seo.py
+      - name: Check public pages and private exclusions
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Commit generated changes for the existing static host
+        run: |
+          git add -- '*.html' '*.css' sitemap.xml robots.txt
+          if git diff --cached --quiet; then
+            echo "Generated SEO files are already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate public SEO pages and sitemap"
+          git pull --rebase origin main
+          git push origin HEAD:main

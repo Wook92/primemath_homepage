@@ -10,7 +10,10 @@ import struct
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import quote
+from seo_html import (
+    HELPER_FILES, PRIVATE_NAMES, canonical_path, discover_public_pages, normalize_links,
+    promote_primary_heading, render_shared_components,
+)
 
 
 ROOT = Path(__file__).resolve().parent
@@ -105,34 +108,24 @@ PAGE_SEO = {
     ),
 }
 
-EXCLUDED_DIRS = {
-    "admin", "administrator", "auth", "account", "accounts", "dashboard",
-    "login", "logout", "member", "members", "mypage", "my-page", "private",
-    "payment", "payments", "checkout", "api",
-}
-HELPER_FILES = {"head.html", "footer.html"}
-
-
 def public_pages() -> list[Path]:
-    pages = []
-    for path in sorted(ROOT.rglob("*.html")):
-        relative = path.relative_to(ROOT)
-        if any(part.startswith(".") or part.lower() in EXCLUDED_DIRS for part in relative.parts):
-            continue
-        if relative.name.lower() in HELPER_FILES:
-            continue
-        source = path.read_text(encoding="utf-8")
-        if re.search(r'<meta\b[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*\bnoindex\b', source, re.I):
-            continue
-        pages.append(path)
-    return pages
+    return discover_public_pages(ROOT)
 
 
 def page_url(path: Path) -> str:
-    relative = path.relative_to(ROOT).as_posix()
-    if relative == "index.html":
-        return SITE_URL + "/"
-    return SITE_URL + "/" + quote(relative, safe="/")
+    return SITE_URL + canonical_path(path.relative_to(ROOT))
+
+
+def rewrite_internal_links(pages: list[Path]) -> None:
+    routes = {
+        "/" + page.relative_to(ROOT).as_posix(): canonical_path(page.relative_to(ROOT))
+        for page in pages
+    }
+    for page in pages + [ROOT / name for name in sorted(HELPER_FILES)]:
+        source = page.read_text(encoding="utf-8")
+        updated = normalize_links(source, page.relative_to(ROOT), routes, SITE_URL)
+        if updated != source:
+            page.write_text(updated, encoding="utf-8")
 
 
 def fallback_metadata(path: Path, source: str) -> tuple[str, str]:
@@ -257,6 +250,8 @@ def apply_metadata(path: Path) -> None:
     source = replace_meta(source, "twitter:image", SITE_URL + OG_IMAGE)
     source = replace_link(source, "canonical", canonical)
     source = optimize_img_tags(source)
+    source = promote_primary_heading(source)
+    source = render_shared_components(source, ROOT)
 
     structured_data = {
         "@context": "https://schema.org",
@@ -300,6 +295,15 @@ def generate_sitemap(pages: list[Path]) -> None:
     (ROOT / "sitemap.xml").write_bytes(xml + b"\n")
 
 
+def generate_robots() -> None:
+    # A bot-specific group does not inherit the wildcard group's restrictions.
+    # Put every agent in the same group so private routes stay excluded for all.
+    lines = ["User-agent: Googlebot", "User-agent: Yeti", "User-agent: *"]
+    lines.extend(f"Disallow: /{name}" for name in sorted(PRIVATE_NAMES))
+    lines.extend(["Allow: /", "", f"Sitemap: {SITE_URL}/sitemap.xml", ""])
+    (ROOT / "robots.txt").write_text("\n".join(lines), encoding="utf-8")
+
+
 def rewrite_webp_references() -> int:
     replacements = 0
     for path in list(ROOT.rglob("*.html")) + list(ROOT.rglob("*.css")):
@@ -330,9 +334,11 @@ def main() -> None:
     if sitemap_only:
         rewritten = 0
     else:
+        rewrite_internal_links(pages)
         for page in pages:
             apply_metadata(page)
         rewritten = rewrite_webp_references()
+        generate_robots()
     generate_sitemap(pages)
     if sitemap_only:
         print(f"Sitemap generated with {len(pages)} public URLs.")

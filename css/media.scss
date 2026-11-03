@@ -42,8 +42,8 @@
     #fullpage .sectiondiv .left h3{
         font-size: 18px;
     }
-    #fullpage .sectiondiv .left h2,
-    #fullpage .sectiondiv .left h2 span{
+    #fullpage .sectiondiv .left :is(h1, h2),
+    #fullpage .sectiondiv .left :is(h1, h2) span{
         font-size: 40px !important;
     }
     #fullpage .sectiondiv .left p{
@@ -88,7 +88,7 @@
         padding: 60px 0;
     }
 
-    .bannertextDiv h2{
+    .bannertextDiv :is(h1, h2){
         font-size: 42px;
     }
     .bannertextDiv h4{
@@ -249,8 +249,8 @@
     #fullpage .sectiondiv .left h3{
         font-size: 18px;
     }
-    #fullpage .sectiondiv .left h2,
-    #fullpage .sectiondiv .left h2 span{
+    #fullpage .sectiondiv .left :is(h1, h2),
+    #fullpage .sectiondiv .left :is(h1, h2) span{
         font-size: 32px !important;
     }
     #fullpage .sectiondiv .left p{
@@ -323,7 +323,7 @@
         }
     }
 
-    .bannertextDiv h2{
+    .bannertextDiv :is(h1, h2){
         font-size: 42px;
     }
     .bannertextDiv h4{
@@ -579,8 +579,8 @@
     #fullpage .sectiondiv .left h3{
         font-size: 14px;
     }
-    #fullpage .sectiondiv .left h2,
-    #fullpage .sectiondiv .left h2 span{
+    #fullpage .sectiondiv .left :is(h1, h2),
+    #fullpage .sectiondiv .left :is(h1, h2) span{
         font-size: 24px !important;
     }
     #fullpage .sectiondiv .left p{
@@ -726,7 +726,7 @@
         line-height: 22px;
     }
 
-    .bannertextDiv h2{
+    .bannertextDiv :is(h1, h2){
         font-size: 34px;
     }
     .bannertextDiv h4{
