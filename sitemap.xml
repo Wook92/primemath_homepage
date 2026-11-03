@@ -1,16 +1,66 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
-
-
-<url>
-  <loc>https://website.prime-math.kr/</loc>
-  <lastmod>2025-03-31T02:55:10+00:00</lastmod>
-</url>
-
-
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://website.prime-math.kr/class/clinic.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/class/concept.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/class/csat.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/class/exam.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/class/solving.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/entrance/dmc.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/entrance/mokdong.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/introduce/academy.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/introduce/director.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/introduce/method.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/introduce/teacher.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/learn/book.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/learn/content.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/roadmap/high.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/roadmap/middle.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/sep/blanknote.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/sep/studyroom.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/sep/system.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/sep/video.html</loc>
+  </url>
+  <url>
+    <loc>https://website.prime-math.kr/sep/wrongnote.html</loc>
+  </url>
 </urlset>

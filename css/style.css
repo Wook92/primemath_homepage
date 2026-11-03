@@ -513,7 +513,7 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .method_banner {
-  background-image: url("/images/method_banner.png");
+  background-image: url("/images/method_banner.webp");
   height: 589px;
 }
 
@@ -563,7 +563,7 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .director_banner {
-  background-image: url("/images/director_banner.png");
+  background-image: url("/images/director_banner.webp");
 }
 
 .directordiv {
@@ -686,7 +686,7 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .teacher_banner {
-  background-image: url("/images/teacher_banner.png");
+  background-image: url("/images/teacher_banner.webp");
 }
 
 .teacherlist-ul {
@@ -712,7 +712,7 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .academy_banner {
-  background-image: url("/images/academy_banner.png");
+  background-image: url("/images/academy_banner.webp");
 }
 
 .academyconflexDiv {
@@ -774,11 +774,11 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .content_banner {
-  background-image: url("/images/content_banner.png");
+  background-image: url("/images/content_banner.webp");
 }
 
 .book_banner {
-  background-image: url("/images/book_banner.png");
+  background-image: url("/images/book_banner.webp");
 }
 
 .bookFlexdivwrap {
@@ -811,7 +811,7 @@ body:not(.fp-responsive) .fp-overflow {
   padding-top: 20px;
   width: 100%;
   height: 800px;
-  background-image: url("/images/bookcontitute.png");
+  background-image: url("/images/bookcontitute.webp");
 }
 .bookcontitute .titlediv .p01 {
   color: #52F3FF !important;
@@ -828,7 +828,7 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .studyroom_banner {
-  background-image: url("/images/studyroom_banner.png");
+  background-image: url("/images/studyroom_banner.webp");
 }
 
 .studyroom-p03 {
@@ -854,7 +854,7 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .system_banner {
-  background-image: url("/images/system_banner.png");
+  background-image: url("/images/system_banner.webp");
 }
 
 .system-p03 {
@@ -870,7 +870,7 @@ body:not(.fp-responsive) .fp-overflow {
 .systemcontitute {
   width: 100%;
   height: 890px;
-  background-image: url("/images/systemcontitute.png");
+  background-image: url("/images/systemcontitute.webp");
   margin-top: 100px;
   display: flex;
   align-items: center;
@@ -916,7 +916,7 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .video_banner {
-  background-image: url("/images/video_banner.png");
+  background-image: url("/images/video_banner.webp");
 }
 
 .youtubediv {
@@ -959,7 +959,7 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .roadmap_banner {
-  background-image: url("/images/roadmap_banner.png");
+  background-image: url("/images/roadmap_banner.webp");
 }
 
 .roaddiv {
@@ -967,7 +967,7 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .concept_banner {
-  background-image: url("/images/concept_banner.png");
+  background-image: url("/images/concept_banner.webp");
 }
 
 .conceptUl {
@@ -996,7 +996,7 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .solving_banner {
-  background-image: url("/images/solving_banner.png");
+  background-image: url("/images/solving_banner.webp");
 }
 
 .solvingul {
@@ -1035,7 +1035,7 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .clinic_banner {
-  background-image: url("/images/clinic_banner.png");
+  background-image: url("/images/clinic_banner.webp");
 }
 
 .clinincContent {
@@ -1080,7 +1080,7 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .exam_banner {
-  background-image: url("/images/exam_banner.png");
+  background-image: url("/images/exam_banner.webp");
 }
 
 .bookleftdivContent {
@@ -1150,11 +1150,11 @@ body:not(.fp-responsive) .fp-overflow {
 }
 
 .cast_banner {
-  background-image: url("/images/cast_banner.png");
+  background-image: url("/images/cast_banner.webp");
 }
 
 .entrance_banner {
-  background-image: url("/images/entrance_banner.png");
+  background-image: url("/images/entrance_banner.webp");
 }
 
 .academyconflexDiv .contdiv {

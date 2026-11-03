@@ -1,4 +1,15 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
 User-agent: *
-Disallow: 
-Disallow: /cgi-bin/
+Allow: /
+Disallow: /admin/
+Disallow: /login/
+Disallow: /member/
+Disallow: /mypage/
+Disallow: /private/
+
 Sitemap: https://website.prime-math.kr/sitemap.xml

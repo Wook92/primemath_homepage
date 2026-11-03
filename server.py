@@ -1,5 +1,8 @@
 import http.server
 import socketserver
+import subprocess
+import sys
+from pathlib import Path
 
 class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
@@ -12,6 +15,8 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 PORT = 5000
+ROOT = Path(__file__).resolve().parent
+subprocess.run([sys.executable, str(ROOT / "generate_seo.py")], check=True)
 with socketserver.TCPServer(("0.0.0.0", PORT), NoCacheHandler) as httpd:
     print(f"Serving on port {PORT}")
     httpd.serve_forever()
