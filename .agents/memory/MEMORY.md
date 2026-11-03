@@ -1,1 +1,2 @@
 - [SEO generation with file watchers](seo-generation-watchers.md) — keep page-rewriting SEO generation in builds; server startup should only refresh the sitemap.
+- [Production URL normalization](production-url-normalization.md) — the live host redirects HTML filenames to extensionless URLs; verify final URLs before setting canonicals.
