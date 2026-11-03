@@ -7,13 +7,14 @@ import html
 import json
 import re
 import struct
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import quote
 
 
 ROOT = Path(__file__).resolve().parent
-SITE_URL = "https://website.prime-math.kr"
+SITE_URL = "https://prime-mathematics.com"
 OG_IMAGE = "/images/index01.png"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
@@ -325,11 +326,18 @@ def rewrite_webp_references() -> int:
 
 def main() -> None:
     pages = public_pages()
-    for page in pages:
-        apply_metadata(page)
-    rewritten = rewrite_webp_references()
+    sitemap_only = sys.argv[1:] == ["--sitemap-only"]
+    if sitemap_only:
+        rewritten = 0
+    else:
+        for page in pages:
+            apply_metadata(page)
+        rewritten = rewrite_webp_references()
     generate_sitemap(pages)
-    print(f"SEO metadata applied to {len(pages)} public pages; sitemap generated with {len(pages)} URLs; WebP references updated: {rewritten}.")
+    if sitemap_only:
+        print(f"Sitemap generated with {len(pages)} public URLs.")
+    else:
+        print(f"SEO metadata applied to {len(pages)} public pages; sitemap generated with {len(pages)} URLs; WebP references updated: {rewritten}.")
 
 
 if __name__ == "__main__":

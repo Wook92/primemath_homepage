@@ -16,7 +16,7 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
 
 PORT = 5000
 ROOT = Path(__file__).resolve().parent
-subprocess.run([sys.executable, str(ROOT / "generate_seo.py")], check=True)
+subprocess.run([sys.executable, str(ROOT / "generate_seo.py"), "--sitemap-only"], check=True)
 with socketserver.TCPServer(("0.0.0.0", PORT), NoCacheHandler) as httpd:
     print(f"Serving on port {PORT}")
     httpd.serve_forever()
