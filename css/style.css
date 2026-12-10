@@ -405,7 +405,7 @@ body:not(.fp-responsive) .fp-overflow {
   font-weight: 700;
   color: #fff;
 }
-.bannertextDiv h4 {
+.bannertextDiv :is(h4, .banner-sub) {
   margin-top: 30px;
   font-size: 22px;
   font-weight: 300;
@@ -421,7 +421,7 @@ body:not(.fp-responsive) .fp-overflow {
   color: #0066FF;
   font-weight: 600;
 }
-.titlediv h3 {
+.titlediv :is(h2, h3) {
   font-size: 26px;
   font-weight: 600;
   margin-top: 12px;
@@ -670,14 +670,14 @@ body:not(.fp-responsive) .fp-overflow {
   width: 40px !important;
   height: 40px !important;
   left: -70px;
-  background-image: url("/images/swi-prev.png");
+  background-image: url("/images/swi-prev.webp");
   background-size: contain;
 }
 .directorswiperdiv .swiper-button-next {
   width: 40px !important;
   height: 40px !important;
   right: -70px;
-  background-image: url("/images/swi-next.png");
+  background-image: url("/images/swi-next.webp");
   background-size: contain;
 }
 .directorswiperdiv .swiper-button-prev:after,
@@ -816,7 +816,7 @@ body:not(.fp-responsive) .fp-overflow {
 .bookcontitute .titlediv .p01 {
   color: #52F3FF !important;
 }
-.bookcontitute .titlediv h3 {
+.bookcontitute .titlediv :is(h2, h3) {
   color: #fff !important;
 }
 .bookcontitute .bookcontitute-flex {
@@ -893,7 +893,7 @@ body:not(.fp-responsive) .fp-overflow {
   font-weight: 500;
   color: #6DDFFF;
 }
-.systemcontituteDiv h3 {
+.systemcontituteDiv :is(h2, h3) {
   color: #fff;
   font-size: 36px;
   line-height: 48px;
@@ -938,7 +938,7 @@ body:not(.fp-responsive) .fp-overflow {
   font-weight: 400;
   border-radius: 5px;
 }
-.videoinfodiv h3 {
+.videoinfodiv :is(h2, h3) {
   font-size: 30px;
   font-weight: 700;
   margin-top: 8px;
@@ -1009,7 +1009,7 @@ body:not(.fp-responsive) .fp-overflow {
 .solvingul li {
   width: calc(100% - 50px);
 }
-.solvingul li h4 {
+.solvingul li :is(h3, h4) {
   font-size: 18px;
   font-weight: 600;
   margin-top: 14px;
@@ -1047,12 +1047,12 @@ body:not(.fp-responsive) .fp-overflow {
   align-items: center;
   justify-content: center;
 }
-.clinicDiv h3 {
+.clinicDiv :is(h2, h3) {
   font-size: 32px;
   line-height: 42px;
   font-weight: 700;
 }
-.clinicDiv h3 span {
+.clinicDiv :is(h2, h3) span {
   color: #FF3D3D;
 }
 .clinicDiv p {
@@ -1072,7 +1072,7 @@ body:not(.fp-responsive) .fp-overflow {
 .clinicDiv-right {
   margin-top: 90px;
 }
-.clinicDiv-right h3, .clinicDiv-right p {
+.clinicDiv-right :is(h2, h3), .clinicDiv-right p {
   text-align: right;
 }
 .clinicDiv-right .clinicDiv-rightimg {
@@ -1099,7 +1099,7 @@ body:not(.fp-responsive) .fp-overflow {
 .bookleftdiv > div:nth-child(1) {
   margin-top: 0;
 }
-.bookleftdiv h4 {
+.bookleftdiv :is(h3, h4) {
   display: inline-block;
   font-size: 18px;
   font-weight: 400;
@@ -1143,7 +1143,7 @@ body:not(.fp-responsive) .fp-overflow {
   font-weight: 300;
   color: #5E5E5E;
 }
-.bookrightdiv .name h5 {
+.bookrightdiv .name :is(h4, h5) {
   font-weight: 700;
   font-size: 22px;
   margin-top: 7px;

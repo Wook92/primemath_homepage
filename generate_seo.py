@@ -7,8 +7,10 @@ import html
 import json
 import re
 import struct
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 from pathlib import Path
 from seo_html import (
     HELPER_FILES, PRIVATE_NAMES, canonical_path, discover_public_pages, normalize_links,
@@ -20,6 +22,20 @@ ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://prime-mathematics.com"
 OG_IMAGE = "/images/index01.png"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
+CATEGORY_LABELS = {
+    "introduce": "학원안내",
+    "learn": "학(學)",
+    "sep": "습(習)",
+    "class": "수업구성",
+    "entrance": "입학",
+    "roadmap": "로드맵",
+}
+PRECONNECT_ORIGINS = [
+    "https://cdn.jsdelivr.net",
+    "https://cdnjs.cloudflare.com",
+    "https://code.jquery.com",
+    "https://code.iconify.design",
+]
 
 PAGE_SEO = {
     "index.html": (
@@ -186,9 +202,135 @@ def image_dimensions(image_path: Path) -> tuple[int, int] | None:
                     height, width = struct.unpack(">HH", data[i + 3:i + 7])
                     return width, height
                 i += segment_length
+        if header[:4] == b"RIFF" and header[8:12] == b"WEBP":
+            chunk = header[12:16]
+            if chunk == b"VP8X" and len(header) >= 30:
+                w = 1 + int.from_bytes(header[24:27], "little")
+                h = 1 + int.from_bytes(header[27:30], "little")
+                return w, h
+            if chunk == b"VP8 " and len(header) >= 30:
+                w, h = struct.unpack("<HH", header[26:30])
+                return w & 0x3FFF, h & 0x3FFF
+            if chunk == b"VP8L" and len(header) >= 25:
+                bits = int.from_bytes(header[21:25], "little")
+                return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
     except (OSError, struct.error):
         return None
     return None
+
+
+def apply_resource_hints(source: str, relative: str) -> str:
+    start, end = "<!-- seo:hints:start -->", "<!-- seo:hints:end -->"
+    lines = [
+        start,
+        '    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">',
+    ]
+    for origin in PRECONNECT_ORIGINS:
+        lines.append(f'    <link rel="preconnect" href="{origin}" crossorigin>')
+    if relative == "index.html":
+        lines.append('    <link rel="preload" as="image" href="/images/index01.webp" fetchpriority="high">')
+    lines.append("    " + end)
+    block = "\n".join(lines)
+    pattern = re.escape(start) + r".*?" + re.escape(end)
+    if re.search(pattern, source, re.S):
+        return re.sub(pattern, lambda _: block, source, flags=re.S)
+    viewport = re.search(r'<meta\b[^>]*\bname=["\']viewport["\'][^>]*>', source, re.I)
+    if viewport:
+        return source[:viewport.end()] + "\n    " + block + source[viewport.end():]
+    return re.sub(r"<head\b[^>]*>", lambda m: m.group(0) + "\n    " + block, source, count=1, flags=re.I)
+
+
+def build_structured_data(relative: str, title: str, description: str, canonical: str) -> dict:
+    short_name = title.split("|")[0].strip()
+    graph: list[dict] = [
+        {
+            "@type": "EducationalOrganization",
+            "@id": SITE_URL + "/#organization",
+            "name": "프라임수학",
+            "url": SITE_URL + "/",
+            "logo": SITE_URL + "/images/logo.png",
+            "telephone": "+82-2-2646-4525",
+            "sameAs": [
+                "https://youtube.com/@doctorhan-y4f?si=BXS-TlI3Ximi6fU-",
+                "https://www.instagram.com/primemathematics/profilecard/?igsh=MXI2NzFmbXV4eWVwaA==",
+                "https://cafe.naver.com/primemathtutor",
+                "https://blog.naver.com/primemath_deep_edu",
+            ],
+            "department": [
+                {
+                    "@type": "EducationalOrganization",
+                    "name": "프라임수학 DMC센터",
+                    "telephone": "+82-2-307-4525",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressCountry": "KR",
+                        "addressLocality": "서울특별시",
+                        "streetAddress": "서대문구 가재울로 59 2층",
+                    },
+                },
+                {
+                    "@type": "EducationalOrganization",
+                    "name": "프라임수학 목동센터",
+                    "telephone": "+82-2-2646-4525",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressCountry": "KR",
+                        "addressLocality": "서울특별시",
+                        "streetAddress": "양천구 목동서로 49 광장종합상가3차 5층 504호",
+                    },
+                },
+            ],
+        },
+        {
+            "@type": "WebSite",
+            "@id": SITE_URL + "/#website",
+            "url": SITE_URL + "/",
+            "name": "프라임수학",
+            "inLanguage": "ko-KR",
+            "publisher": {"@id": SITE_URL + "/#organization"},
+        },
+        {
+            "@type": "WebPage",
+            "@id": canonical + "#webpage",
+            "url": canonical,
+            "name": title,
+            "description": description,
+            "inLanguage": "ko-KR",
+            "isPartOf": {"@id": SITE_URL + "/#website"},
+            "about": {"@id": SITE_URL + "/#organization"},
+        },
+    ]
+    if relative != "index.html":
+        parts = relative.split("/")
+        items = [
+            {"@type": "ListItem", "position": 1, "name": "프라임수학", "item": SITE_URL + "/"},
+        ]
+        if len(parts) > 1 and parts[0] in CATEGORY_LABELS:
+            items.append({"@type": "ListItem", "position": 2, "name": CATEGORY_LABELS[parts[0]]})
+            items.append({"@type": "ListItem", "position": 3, "name": short_name, "item": canonical})
+        else:
+            items.append({"@type": "ListItem", "position": 2, "name": short_name, "item": canonical})
+        graph.append({
+            "@type": "BreadcrumbList",
+            "@id": canonical + "#breadcrumb",
+            "itemListElement": items,
+        })
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+def page_lastmod(path: Path) -> str:
+    try:
+        out = subprocess.check_output(
+            ["git", "log", "-1", "--format=%cs", "--", str(path.relative_to(ROOT))],
+            cwd=ROOT,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        if out:
+            return out
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc).strftime("%Y-%m-%d")
 
 
 def optimize_img_tags(source: str) -> str:
@@ -249,31 +391,12 @@ def apply_metadata(path: Path) -> None:
     source = replace_meta(source, "twitter:description", description)
     source = replace_meta(source, "twitter:image", SITE_URL + OG_IMAGE)
     source = replace_link(source, "canonical", canonical)
+    source = apply_resource_hints(source, relative)
     source = optimize_img_tags(source)
     source = promote_primary_heading(source)
     source = render_shared_components(source, ROOT)
 
-    structured_data = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "EducationalOrganization",
-                "@id": SITE_URL + "/#organization",
-                "name": "프라임수학",
-                "url": SITE_URL + "/",
-                "logo": SITE_URL + "/images/logo.png",
-                "telephone": "+82-2-2646-4525",
-            },
-            {
-                "@type": "WebSite",
-                "@id": SITE_URL + "/#website",
-                "url": SITE_URL + "/",
-                "name": "프라임수학",
-                "inLanguage": "ko-KR",
-                "publisher": {"@id": SITE_URL + "/#organization"},
-            },
-        ],
-    }
+    structured_data = build_structured_data(relative, title, description, canonical)
     json_ld = '<script type="application/ld+json">\n' + json.dumps(structured_data, ensure_ascii=False, separators=(",", ":")) + "\n</script>"
     ld_pattern = re.compile(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>.*?</script\s*>', re.I | re.S)
     if ld_pattern.search(source):
@@ -290,6 +413,7 @@ def generate_sitemap(pages: list[Path]) -> None:
     for page in pages:
         url = ET.SubElement(urlset, f"{{{SITEMAP_NS}}}url")
         ET.SubElement(url, f"{{{SITEMAP_NS}}}loc").text = page_url(page)
+        ET.SubElement(url, f"{{{SITEMAP_NS}}}lastmod").text = page_lastmod(page)
     ET.indent(urlset, space="  ")
     xml = ET.tostring(urlset, encoding="utf-8", xml_declaration=True)
     (ROOT / "sitemap.xml").write_bytes(xml + b"\n")
@@ -314,7 +438,10 @@ def rewrite_webp_references() -> int:
         def replace(match: re.Match[str]) -> str:
             nonlocal replacements
             reference = match.group(0)
-            relative_asset = reference.lstrip("/")
+            idx = reference.lower().find("images/")
+            if idx == -1:
+                return reference
+            relative_asset = reference[idx:]
             asset = ROOT / relative_asset
             webp = asset.with_suffix(".webp")
             if asset.suffix.lower() in {".png", ".jpg", ".jpeg"} and webp.is_file():
@@ -322,7 +449,7 @@ def rewrite_webp_references() -> int:
                 return reference[: -len(asset.suffix)] + ".webp"
             return reference
 
-        updated = re.sub(r"(?<![A-Za-z0-9_-])(?:/|(?:\.\./)*)(?:images/)[A-Za-z0-9_.-]+\.(?:png|jpe?g)", replace, source, flags=re.I)
+        updated = re.sub(r"(?<![A-Za-z0-9_./:-])(?:/|(?:\.\./)+)(?:images/)[A-Za-z0-9_./-]+\.(?:png|jpe?g)", replace, source, flags=re.I)
         if updated != source:
             path.write_text(updated, encoding="utf-8")
     return replacements

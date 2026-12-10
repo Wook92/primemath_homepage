@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo:hints:start -->
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://code.jquery.com" crossorigin>
+    <link rel="preconnect" href="https://code.iconify.design" crossorigin>
+    <!-- seo:hints:end -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
@@ -43,7 +50,7 @@
             letter-spacing: 0.06em;
             margin-bottom: 14px;
         }
-        .wn-section__text h3 {
+        .wn-section__text :is(h2, h3) {
             font-size: 32px;
             font-weight: 800;
             color: #111827;
@@ -92,7 +99,7 @@
             letter-spacing: 0.06em;
             margin-bottom: 14px;
         }
-        .wn-intro h3 {
+        .wn-intro :is(h2, h3) {
             font-size: 36px;
             font-weight: 800;
             color: #111827;
@@ -137,7 +144,7 @@
             justify-content: center;
             margin-bottom: 12px;
         }
-        .wn-flow__step h4 {
+        .wn-flow__step :is(h3, h4) {
             font-size: 15px;
             font-weight: 700;
             color: #111827;
@@ -163,10 +170,10 @@
             .wn-section__img {
                 width: 100%;
             }
-            .wn-section__text h3 {
+            .wn-section__text :is(h2, h3) {
                 font-size: 24px;
             }
-            .wn-intro h3 {
+            .wn-intro :is(h2, h3) {
                 font-size: 26px;
             }
             .wn-flow {
@@ -191,7 +198,7 @@
     <meta name="twitter:image" content="https://prime-mathematics.com/images/index01.png">
     <link rel="canonical" href="https://prime-mathematics.com/sep/wrongnote">
     <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://prime-mathematics.com/#organization","name":"프라임수학","url":"https://prime-mathematics.com/","logo":"https://prime-mathematics.com/images/logo.png","telephone":"+82-2-2646-4525"},{"@type":"WebSite","@id":"https://prime-mathematics.com/#website","url":"https://prime-mathematics.com/","name":"프라임수학","inLanguage":"ko-KR","publisher":{"@id":"https://prime-mathematics.com/#organization"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://prime-mathematics.com/#organization","name":"프라임수학","url":"https://prime-mathematics.com/","logo":"https://prime-mathematics.com/images/logo.png","telephone":"+82-2-2646-4525","sameAs":["https://youtube.com/@doctorhan-y4f?si=BXS-TlI3Ximi6fU-","https://www.instagram.com/primemathematics/profilecard/?igsh=MXI2NzFmbXV4eWVwaA==","https://cafe.naver.com/primemathtutor","https://blog.naver.com/primemath_deep_edu"],"department":[{"@type":"EducationalOrganization","name":"프라임수학 DMC센터","telephone":"+82-2-307-4525","address":{"@type":"PostalAddress","addressCountry":"KR","addressLocality":"서울특별시","streetAddress":"서대문구 가재울로 59 2층"}},{"@type":"EducationalOrganization","name":"프라임수학 목동센터","telephone":"+82-2-2646-4525","address":{"@type":"PostalAddress","addressCountry":"KR","addressLocality":"서울특별시","streetAddress":"양천구 목동서로 49 광장종합상가3차 5층 504호"}}]},{"@type":"WebSite","@id":"https://prime-mathematics.com/#website","url":"https://prime-mathematics.com/","name":"프라임수학","inLanguage":"ko-KR","publisher":{"@id":"https://prime-mathematics.com/#organization"}},{"@type":"WebPage","@id":"https://prime-mathematics.com/sep/wrongnote#webpage","url":"https://prime-mathematics.com/sep/wrongnote","name":"프라임수학 오답노트 | 반복 학습 관리","description":"프라임수학의 오답노트 시스템을 소개합니다. 틀린 문제의 유형을 확인하고 반복 학습으로 수학 개념과 문제 해결력을 다집니다.","inLanguage":"ko-KR","isPartOf":{"@id":"https://prime-mathematics.com/#website"},"about":{"@id":"https://prime-mathematics.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://prime-mathematics.com/sep/wrongnote#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"프라임수학","item":"https://prime-mathematics.com/"},{"@type":"ListItem","position":2,"name":"습(習)"},{"@type":"ListItem","position":3,"name":"프라임수학 오답노트","item":"https://prime-mathematics.com/sep/wrongnote"}]}]}
 </script>
 </head>
 
@@ -203,13 +210,12 @@
     <div class="head"><!-- seo:header:start -->
 <!-- 프라임수학 헤더 네비게이션 -->
 <header>
-    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
     <div id="headerInnerWrap" class="headerinnerwrap">
         <!-- ****************** 헤더상단 ********************** -->
         <div id="headerInner" class="headerinner">
             <div class="logo">
                 <a href="/">
-                    <img class="logoimg" src="/images/logo.png" alt="프라임수학">
+                    <img class="logoimg" src="/images/logo.webp" alt="프라임수학">
                 </a>
             </div>
         </div>
@@ -231,7 +237,7 @@
                     <!-- pc -->
                     <div class="right">
                         <div>
-                            <img class="logo" src="/images/logo.png" alt="로고">
+                            <img class="logo" src="/images/logo.webp" alt="로고">
                         </div>
                         <ul class="bigul">
                             <li>
@@ -323,12 +329,12 @@
 
                         <!-- 학원안내 -->
                         <div class="accordion-item">
-                            <h2 class="accordion-header">
+                            <div class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
                                     학원안내
                                 </button>
-                            </h2>
+                            </div>
                             <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                                 <div class="accordion-body">
                                     <ul>
@@ -351,12 +357,12 @@
 
                         <!-- 학 -->
                         <div class="accordion-item">
-                            <h2 class="accordion-header">
+                            <div class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                                     학
                                 </button>
-                            </h2>
+                            </div>
                             <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                                 <div class="accordion-body">
                                     <ul>
@@ -375,12 +381,12 @@
 
                         <!-- 습 -->
                         <div class="accordion-item">
-                            <h2 class="accordion-header">
+                            <div class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
                                     습
                                 </button>
-                            </h2>
+                            </div>
                             <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                                 <div class="accordion-body">
                                     <ul>
@@ -408,12 +414,12 @@
 
                         <!-- 수업구성 -->
                         <div class="accordion-item">
-                            <h2 class="accordion-header">
+                            <div class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
                                     수업구성
                                 </button>
-                            </h2>
+                            </div>
                             <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                                 <div class="accordion-body">
                                     <ul>
@@ -439,12 +445,12 @@
 
                         <!-- 입학 -->
                         <div class="accordion-item">
-                            <h2 class="accordion-header">
+                            <div class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
                                     입학
                                 </button>
-                            </h2>
+                            </div>
                             <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                                 <div class="accordion-body">
                                     <ul>
@@ -569,7 +575,7 @@
                 <div class="bannertextDiv">
                     <p>"반복이 실력이다"</p>
                     <h1>오답노트</h1>
-                    <h4>틀린 문제를 익숙해질 때까지 반복하여 시험에서 능숙하게 풀어낼 수 있도록 훈련합니다.</h4>
+                    <div class="banner-sub">틀린 문제를 익숙해질 때까지 반복하여 시험에서 능숙하게 풀어낼 수 있도록 훈련합니다.</div>
                 </div>
             </div>
         </div>
@@ -577,7 +583,7 @@
         <!-- 인트로 -->
         <div class="wn-intro">
             <p class="p01">Wrong Answer Note</p>
-            <h3>선생님이 직접 만들어주는<br>맞춤형 오답노트 시스템</h3>
+            <h2>선생님이 직접 만들어주는<br>맞춤형 오답노트 시스템</h2>
             <p>한 번 틀린 문제를 그냥 넘기지 않습니다.<br>담당 선생님이 직접 오답노트를 제작하고, 학생이 완전히 이해할 때까지 반복 학습을 유도합니다.</p>
         </div>
 
@@ -585,25 +591,25 @@
         <div class="wn-flow">
             <div class="wn-flow__step">
                 <div class="num">1</div>
-                <h4>오답 수집</h4>
+                <h3>오답 수집</h3>
                 <p>수업·평가에서<br>틀린 문제 자동 집계</p>
             </div>
             <div class="wn-flow__arrow">›</div>
             <div class="wn-flow__step">
                 <div class="num">2</div>
-                <h4>선생님 제작</h4>
+                <h3>선생님 제작</h3>
                 <p>담당 선생님이<br>오답노트 직접 생성</p>
             </div>
             <div class="wn-flow__arrow">›</div>
             <div class="wn-flow__step">
                 <div class="num">3</div>
-                <h4>학생 다운로드</h4>
+                <h3>학생 다운로드</h3>
                 <p>PDF로 받아<br>언제든 복습 가능</p>
             </div>
             <div class="wn-flow__arrow">›</div>
             <div class="wn-flow__step">
                 <div class="num">4</div>
-                <h4>반복 학습</h4>
+                <h3>반복 학습</h3>
                 <p>오답의 오답노트로<br>완전 정복까지 반복</p>
             </div>
         </div>
@@ -612,7 +618,7 @@
         <div class="wn-section">
             <div class="wn-section__text">
                 <p class="label">01 · Teacher-Made Note</p>
-                <h3>담당 선생님이<br>직접 만들어주는 오답노트</h3>
+                <h2>담당 선생님이<br>직접 만들어주는 오답노트</h2>
                 <p>
                     단순히 틀린 문제를 모아두는 것이 아닙니다.<br>
                     담당 선생님이 학생의 오답 목록을 직접 확인하고<br>
@@ -622,7 +628,7 @@
                 </p>
             </div>
             <div class="wn-section__img" style="aspect-ratio: 819/827;">
-                <img src="/images/wrongnote-01.png" alt="선생님이 만들어주는 오답노트" loading="eager" fetchpriority="high" decoding="async" width="819" height="827">
+                <img src="/images/wrongnote-01.webp" alt="선생님이 만들어주는 오답노트" loading="eager" fetchpriority="high" decoding="async" width="819" height="827">
                 <span class="name-cover" style="top:18%;left:2%;width:14%;bottom:77%;"></span>
             </div>
         </div>
@@ -633,7 +639,7 @@
         <div class="wn-section reverse" style="margin-bottom: 60px;">
             <div class="wn-section__text">
                 <p class="label">02 · Note of Wrong-Answer Note</p>
-                <h3>"오답노트의 오답노트"로<br>완전 정복할 때까지 반복</h3>
+                <h2>"오답노트의 오답노트"로<br>완전 정복할 때까지 반복</h2>
                 <p>
                     오답노트를 푼 뒤에도 또 틀린 문제가 있다면?<br>
                     맞힌 문제는 제외하고, 틀린 문제만 골라<br>
@@ -644,7 +650,7 @@
                 </p>
             </div>
             <div class="wn-section__img" style="aspect-ratio: 806/838;">
-                <img src="/images/wrongnote-02.png" alt="오답노트의 오답노트" loading="lazy" decoding="async" width="806" height="838">
+                <img src="/images/wrongnote-02.webp" alt="오답노트의 오답노트" loading="lazy" decoding="async" width="806" height="838">
                 <span class="name-cover" style="top:29.5%;left:2%;width:16%;bottom:66%;"></span>
             </div>
         </div>
@@ -661,22 +667,22 @@
     <ul class="footer-top-right">
         <li>
             <a href="https://youtube.com/@doctorhan-y4f?si=BXS-TlI3Ximi6fU-" target="_blank">
-                <img src="/images/icon-sns-ytb.png" alt="유튜브">
+                <img src="/images/icon-sns-ytb.webp" alt="유튜브" loading="lazy" decoding="async">
             </a>
         </li>
         <li>
             <a href="https://www.instagram.com/primemathematics/profilecard/?igsh=MXI2NzFmbXV4eWVwaA==" target="_blank">
-                <img src="/images/icon-sns-insta.png" alt="인스타그램">
+                <img src="/images/icon-sns-insta.webp" alt="인스타그램" loading="lazy" decoding="async">
             </a>
         </li>
         <li>
             <a href="https://cafe.naver.com/primemathtutor" target="_blank">
-                <img src="/images/icon-sns-blog.png" alt="네이버">
+                <img src="/images/icon-sns-blog.webp" alt="네이버" loading="lazy" decoding="async">
             </a>
         </li>
         <li>
             <a href="https://blog.naver.com/primemath_deep_edu" target="_blank">
-                <img style="height: 20px;" src="/images/icon-sns-blog2.png" alt="네이버">
+                <img style="height: 20px;" src="/images/icon-sns-blog2.webp" alt="네이버" loading="lazy" decoding="async">
             </a>
         </li>
     </ul>
@@ -686,7 +692,7 @@
 <div class="footer-bottom">
     <div class="footer-bottom-left">
         <div>
-            <img style="height: 50px;" src="/images/footerlogo.png" alt="푸터로고">
+            <img style="height: 50px;" src="/images/footerlogo.webp" alt="푸터로고">
         </div>
         <ul>
             <li>프라임수학</li>

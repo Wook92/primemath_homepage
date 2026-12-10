@@ -62,7 +62,7 @@
 #fullpage .section {
   width: 100%;
   height: 100%;
-  background-image: url("/images/indexbg.png");
+  background-image: url("/images/indexbg.webp");
   background-repeat: no-repeat;
   background-size: cover;
 }
@@ -78,7 +78,7 @@
   width: 800px;
   padding-left: 30px;
 }
-#fullpage .sectiondiv .left h3 {
+#fullpage .sectiondiv .left :is(h3, .left-eyebrow) {
   font-size: 22px;
   font-weight: 600;
   color: #082C6B;

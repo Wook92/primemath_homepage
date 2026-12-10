@@ -36,7 +36,7 @@
   .index04imgDiv img {
     width: 100% !important;
   }
-  #fullpage .sectiondiv .left h3 {
+  #fullpage .sectiondiv .left :is(h3, .left-eyebrow) {
     font-size: 18px;
   }
   #fullpage .sectiondiv .left :is(h1, h2),
@@ -77,7 +77,7 @@
   .bannertextDiv :is(h1, h2) {
     font-size: 42px;
   }
-  .bannertextDiv h4 {
+  .bannertextDiv :is(h4, .banner-sub) {
     font-size: 20px;
   }
   .bannerdiv {
@@ -129,7 +129,7 @@
   .solvingul li img {
     width: 100%;
   }
-  .clinicDiv h3 {
+  .clinicDiv :is(h2, h3) {
     font-size: 28px;
     line-height: 38px;
   }
@@ -206,7 +206,7 @@
   .index04imgDiv img {
     width: 100% !important;
   }
-  #fullpage .sectiondiv .left h3 {
+  #fullpage .sectiondiv .left :is(h3, .left-eyebrow) {
     font-size: 18px;
   }
   #fullpage .sectiondiv .left :is(h1, h2),
@@ -271,7 +271,7 @@
   .bannertextDiv :is(h1, h2) {
     font-size: 42px;
   }
-  .bannertextDiv h4 {
+  .bannertextDiv :is(h4, .banner-sub) {
     font-size: 20px;
   }
   .bannerdiv {
@@ -382,7 +382,7 @@
   .solvingul li img {
     width: 100%;
   }
-  .clinicDiv h3 {
+  .clinicDiv :is(h2, h3) {
     font-size: 28px;
     line-height: 38px;
   }
@@ -482,7 +482,7 @@
   .index04imgDiv img {
     width: 100% !important;
   }
-  #fullpage .sectiondiv .left h3 {
+  #fullpage .sectiondiv .left :is(h3, .left-eyebrow) {
     font-size: 14px;
   }
   #fullpage .sectiondiv .left :is(h1, h2),
@@ -580,7 +580,7 @@
     height: auto;
     padding: 60px 20px;
   }
-  .titlediv h3 {
+  .titlediv :is(h2, h3) {
     font-size: 22px;
     line-height: 28px;
     word-break: keep-all;
@@ -609,7 +609,7 @@
   .bannertextDiv :is(h1, h2) {
     font-size: 34px;
   }
-  .bannertextDiv h4 {
+  .bannertextDiv :is(h4, .banner-sub) {
     font-size: 15px;
     line-height: 22px;
     margin-top: 15px;
@@ -770,7 +770,7 @@
   .solvingul li img {
     width: 100%;
   }
-  .clinicDiv h3 {
+  .clinicDiv :is(h2, h3) {
     font-size: 20px;
     line-height: 26px;
   }
@@ -861,7 +861,7 @@
   .systeminfodiv img {
     width: 100%;
   }
-  .systemcontituteDiv h3 {
+  .systemcontituteDiv :is(h2, h3) {
     font-size: 22px;
     line-height: 30px;
   }
@@ -874,7 +874,7 @@
   .videoinfodiv {
     width: 100%;
   }
-  .videoinfodiv h3 {
+  .videoinfodiv :is(h2, h3) {
     font-size: 24px;
   }
   .conceptUl {
@@ -893,7 +893,7 @@
   .clinicDiv .oneh3, .clinicDiv .onime {
     margin-top: 20px;
   }
-  .bookleftdiv h4 {
+  .bookleftdiv :is(h3, h4) {
     font-size: 16px;
   }
   .bookleftdiv ul li {
@@ -906,7 +906,7 @@
   .bookrightdiv .name p {
     font-size: 15px;
   }
-  .bookrightdiv .name h5 {
+  .bookrightdiv .name :is(h4, h5) {
     font-size: 16px;
     margin-top: 3px;
   }

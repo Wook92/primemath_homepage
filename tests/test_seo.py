@@ -19,25 +19,40 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.h1 = 0
+        self.headings = []
         self.headers = 0
         self.links = []
         self.canonical = []
         self.description = []
+        self.preconnects = []
+        self.preloads = []
+        self.icons = []
+        self.imgs = []
         self.title = ""
         self.in_title = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self.headings.append(int(tag[1]))
         if tag == "h1":
             self.h1 += 1
         if tag == "header":
             self.headers += 1
         if tag == "a" and a.get("href"):
             self.links.append(a["href"])
+        if tag == "img" and a.get("src"):
+            self.imgs.append(a["src"])
         if tag == "title":
             self.in_title = True
         if tag == "link" and a.get("rel") == "canonical":
             self.canonical.append(a.get("href"))
+        if tag == "link" and a.get("rel") == "preconnect":
+            self.preconnects.append(a.get("href"))
+        if tag == "link" and a.get("rel") == "preload":
+            self.preloads.append(a.get("href"))
+        if tag == "link" and a.get("rel") == "icon":
+            self.icons.append(a.get("href"))
         if tag == "meta" and a.get("name") == "description":
             self.description.append(a.get("content"))
 
@@ -130,15 +145,27 @@ class GeneratedSiteTests(unittest.TestCase):
         routes = {generate_seo.page_url(p) for p in pages}
         sitemap = ET.parse(generate_seo.ROOT / "sitemap.xml")
         entries = [e.text for e in sitemap.iter() if e.tag.endswith("}loc")]
+        lastmods = [e.text for e in sitemap.iter() if e.tag.endswith("}lastmod")]
         self.assertEqual(len(entries), len(set(entries)))
         self.assertEqual(set(entries), routes)
+        self.assertEqual(len(lastmods), len(entries))
+        self.assertTrue(all(re.match(r"^\d{4}-\d{2}-\d{2}$", d or "") for d in lastmods))
         for path in pages:
             with self.subTest(page=path.relative_to(generate_seo.ROOT)):
                 source = path.read_text()
                 page = Page()
                 page.feed(source)
                 self.assertEqual(page.h1, 1)
+                self.assertEqual(page.headings[0], 1, f"Must start with H1, got {page.headings}")
+                for prev, curr in zip(page.headings, page.headings[1:]):
+                    self.assertLessEqual(curr - prev, 1, f"Skipped heading level in {page.headings}")
                 self.assertEqual(page.headers, 1)
+                self.assertGreaterEqual(len(page.preconnects), 1)
+                self.assertGreaterEqual(len(page.icons), 1)
+                if path.name == "index.html":
+                    self.assertGreaterEqual(len(page.preloads), 1)
+                non_webp = [src for src in page.imgs if src.startswith("/images/") and src.lower().endswith((".png", ".jpg", ".jpeg"))]
+                self.assertEqual(non_webp, [], f"Expected WebP images, found {non_webp}")
                 self.assertEqual(page.canonical, [generate_seo.page_url(path)])
                 self.assertEqual(len(page.description), 1)
                 self.assertTrue(page.description[0])

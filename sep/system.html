@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo:hints:start -->
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://code.jquery.com" crossorigin>
+    <link rel="preconnect" href="https://code.iconify.design" crossorigin>
+    <!-- seo:hints:end -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
@@ -44,7 +51,7 @@
             text-transform: uppercase;
             margin-bottom: 14px;
         }
-        .app-section__text h3 {
+        .app-section__text :is(h2, h3) {
             font-size: 32px;
             font-weight: 800;
             color: #111827;
@@ -62,6 +69,7 @@
         }
         .app-section__img img {
             width: 100%;
+            height: auto;
             border-radius: 16px;
             box-shadow: 0 12px 40px rgba(0,0,0,0.13);
             border: 1px solid #E5E7EB;
@@ -95,7 +103,7 @@
             letter-spacing: 0.06em;
             margin-bottom: 14px;
         }
-        .app-intro h3 {
+        .app-intro :is(h2, h3) {
             font-size: 36px;
             font-weight: 800;
             color: #111827;
@@ -115,10 +123,10 @@
             .app-section__img {
                 width: 100%;
             }
-            .app-section__text h3 {
+            .app-section__text :is(h2, h3) {
                 font-size: 24px;
             }
-            .app-intro h3 {
+            .app-intro :is(h2, h3) {
                 font-size: 26px;
             }
         }
@@ -137,7 +145,7 @@
     <meta name="twitter:image" content="https://prime-mathematics.com/images/index01.png">
     <link rel="canonical" href="https://prime-mathematics.com/sep/system">
     <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://prime-mathematics.com/#organization","name":"프라임수학","url":"https://prime-mathematics.com/","logo":"https://prime-mathematics.com/images/logo.png","telephone":"+82-2-2646-4525"},{"@type":"WebSite","@id":"https://prime-mathematics.com/#website","url":"https://prime-mathematics.com/","name":"프라임수학","inLanguage":"ko-KR","publisher":{"@id":"https://prime-mathematics.com/#organization"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://prime-mathematics.com/#organization","name":"프라임수학","url":"https://prime-mathematics.com/","logo":"https://prime-mathematics.com/images/logo.png","telephone":"+82-2-2646-4525","sameAs":["https://youtube.com/@doctorhan-y4f?si=BXS-TlI3Ximi6fU-","https://www.instagram.com/primemathematics/profilecard/?igsh=MXI2NzFmbXV4eWVwaA==","https://cafe.naver.com/primemathtutor","https://blog.naver.com/primemath_deep_edu"],"department":[{"@type":"EducationalOrganization","name":"프라임수학 DMC센터","telephone":"+82-2-307-4525","address":{"@type":"PostalAddress","addressCountry":"KR","addressLocality":"서울특별시","streetAddress":"서대문구 가재울로 59 2층"}},{"@type":"EducationalOrganization","name":"프라임수학 목동센터","telephone":"+82-2-2646-4525","address":{"@type":"PostalAddress","addressCountry":"KR","addressLocality":"서울특별시","streetAddress":"양천구 목동서로 49 광장종합상가3차 5층 504호"}}]},{"@type":"WebSite","@id":"https://prime-mathematics.com/#website","url":"https://prime-mathematics.com/","name":"프라임수학","inLanguage":"ko-KR","publisher":{"@id":"https://prime-mathematics.com/#organization"}},{"@type":"WebPage","@id":"https://prime-mathematics.com/sep/system#webpage","url":"https://prime-mathematics.com/sep/system","name":"프라임수학 관리시스템 | 학습·출결 관리 안내","description":"프라임수학의 학습 관리시스템을 소개합니다. 전용 앱을 통한 과제와 출결 안내 등 학원과 가정을 연결하는 관리 방식을 확인하세요.","inLanguage":"ko-KR","isPartOf":{"@id":"https://prime-mathematics.com/#website"},"about":{"@id":"https://prime-mathematics.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://prime-mathematics.com/sep/system#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"프라임수학","item":"https://prime-mathematics.com/"},{"@type":"ListItem","position":2,"name":"습(習)"},{"@type":"ListItem","position":3,"name":"프라임수학 관리시스템","item":"https://prime-mathematics.com/sep/system"}]}]}
 </script>
 </head>
 
@@ -149,13 +157,12 @@
     <div class="head"><!-- seo:header:start -->
 <!-- 프라임수학 헤더 네비게이션 -->
 <header>
-    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
     <div id="headerInnerWrap" class="headerinnerwrap">
         <!-- ****************** 헤더상단 ********************** -->
         <div id="headerInner" class="headerinner">
             <div class="logo">
                 <a href="/">
-                    <img class="logoimg" src="/images/logo.png" alt="프라임수학">
+                    <img class="logoimg" src="/images/logo.webp" alt="프라임수학">
                 </a>
             </div>
         </div>
@@ -177,7 +184,7 @@
                     <!-- pc -->
                     <div class="right">
                         <div>
-                            <img class="logo" src="/images/logo.png" alt="로고">
+                            <img class="logo" src="/images/logo.webp" alt="로고">
                         </div>
                         <ul class="bigul">
                             <li>
@@ -269,12 +276,12 @@
 
                         <!-- 학원안내 -->
                         <div class="accordion-item">
-                            <h2 class="accordion-header">
+                            <div class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
                                     학원안내
                                 </button>
-                            </h2>
+                            </div>
                             <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                                 <div class="accordion-body">
                                     <ul>
@@ -297,12 +304,12 @@
 
                         <!-- 학 -->
                         <div class="accordion-item">
-                            <h2 class="accordion-header">
+                            <div class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                                     학
                                 </button>
-                            </h2>
+                            </div>
                             <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                                 <div class="accordion-body">
                                     <ul>
@@ -321,12 +328,12 @@
 
                         <!-- 습 -->
                         <div class="accordion-item">
-                            <h2 class="accordion-header">
+                            <div class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
                                     습
                                 </button>
-                            </h2>
+                            </div>
                             <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                                 <div class="accordion-body">
                                     <ul>
@@ -354,12 +361,12 @@
 
                         <!-- 수업구성 -->
                         <div class="accordion-item">
-                            <h2 class="accordion-header">
+                            <div class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
                                     수업구성
                                 </button>
-                            </h2>
+                            </div>
                             <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                                 <div class="accordion-body">
                                     <ul>
@@ -385,12 +392,12 @@
 
                         <!-- 입학 -->
                         <div class="accordion-item">
-                            <h2 class="accordion-header">
+                            <div class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
                                     입학
                                 </button>
-                            </h2>
+                            </div>
                             <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                                 <div class="accordion-body">
                                     <ul>
@@ -515,7 +522,7 @@
                 <div class="bannertextDiv">
                     <p>"철저한 관리"</p>
                     <h1>관리시스템</h1>
-                    <h4>체계적인 앱 관리 시스템으로 학생 한 명, 한 명 철저히 케어합니다.</h4>
+                    <div class="banner-sub">체계적인 앱 관리 시스템으로 학생 한 명, 한 명 철저히 케어합니다.</div>
                 </div>
             </div>
         </div>
@@ -523,7 +530,7 @@
         <!-- 인트로 -->
         <div class="app-intro">
             <p class="p01">App Management</p>
-            <h3>프라임수학 전용 앱으로<br>언제 어디서나 학습을 관리합니다</h3>
+            <h2>프라임수학 전용 앱으로<br>언제 어디서나 학습을 관리합니다</h2>
             <p>숙제 출제부터 출결 알림까지, 학원과 가정이 하나로 연결되는<br>스마트한 관리 시스템을 경험해보세요.</p>
         </div>
 
@@ -531,7 +538,7 @@
         <div class="app-section">
             <div class="app-section__text">
                 <p class="label">01 · Homework</p>
-                <h3>요일별 숙제를<br>달력으로 한눈에</h3>
+                <h2>요일별 숙제를<br>달력으로 한눈에</h2>
                 <p>
                     선생님이 수업별로 숙제를 직접 출제하면<br>
                     학생은 달력을 통해 날짜별 숙제를 손쉽게 확인할 수 있습니다.<br>
@@ -539,7 +546,7 @@
                 </p>
             </div>
             <div class="app-section__img">
-                <img src="/images/system-01.png" alt="숙제 달력 관리" loading="eager" fetchpriority="high" decoding="async" width="921" height="889">
+                <img src="/images/system-01.webp" alt="숙제 달력 관리" loading="eager" fetchpriority="high" decoding="async" width="921" height="889">
                 <span class="name-cover" style="top:8.9%;left:1.6%;width:19.5%;bottom:87.1%;"></span>
             </div>
         </div>
@@ -550,7 +557,7 @@
         <div class="app-section reverse">
             <div class="app-section__text">
                 <p class="label">02 · Homework Check</p>
-                <h3>사진 제출 후<br>선생님이 직접 완성도를 평가</h3>
+                <h2>사진 제출 후<br>선생님이 직접 완성도를 평가</h2>
                 <p>
                     학생이 숙제를 사진으로 찍어 제출하면<br>
                     선생님이 완성도를 직접 평가하고 피드백을 남겨드립니다.<br>
@@ -569,7 +576,7 @@
         <div class="app-section">
             <div class="app-section__text">
                 <p class="label">03 · Class Video</p>
-                <h3>수업 영상으로<br>집에서 다시 복습</h3>
+                <h2>수업 영상으로<br>집에서 다시 복습</h2>
                 <p>
                     선생님이 수업 영상을 앱에 직접 업로드합니다.<br>
                     학생은 집에서 언제든 다시 시청하며 수업 내용을 복습할 수 있어<br>
@@ -588,7 +595,7 @@
         <div class="app-section reverse">
             <div class="app-section__text">
                 <p class="label">04 · Attendance</p>
-                <h3>출결 현황을 실시간으로<br>학부모에게 전달</h3>
+                <h2>출결 현황을 실시간으로<br>학부모에게 전달</h2>
                 <p>
                     등원 시 등원 문자, 지각 시 지각 문자가 학부모님께 즉시 발송됩니다.<br>
                     월별 출결 달력으로 출석·지각·하원 이력을 한눈에 확인할 수 있어<br>
@@ -596,7 +603,7 @@
                 </p>
             </div>
             <div class="app-section__img">
-                <img src="/images/system-04.png" alt="출결 현황 관리" loading="lazy" decoding="async" width="921" height="889">
+                <img src="/images/system-04.webp" alt="출결 현황 관리" loading="lazy" decoding="async" width="921" height="889">
                 <span class="name-cover" style="top:8.9%;left:1.6%;width:19.5%;bottom:85.8%;"></span>
             </div>
         </div>
@@ -607,7 +614,7 @@
         <div class="app-section" style="margin-bottom: 60px;">
             <div class="app-section__text">
                 <p class="label">05 · Weekly Evaluation</p>
-                <h3>매주 평가로<br>내 위치를 그래프로 확인</h3>
+                <h2>매주 평가로<br>내 위치를 그래프로 확인</h2>
                 <p>
                     매주 수업별 평가를 실시하고, 결과를 내 점수와 반 평균을<br>
                     막대 그래프로 비교하여 직관적으로 확인할 수 있습니다.<br>
@@ -616,7 +623,7 @@
                 </p>
             </div>
             <div class="app-section__img" style="aspect-ratio: 922/889;">
-                <img src="/images/system-05.png" alt="주간 평가 그래프" loading="lazy" decoding="async" width="922" height="889">
+                <img src="/images/system-05.webp" alt="주간 평가 그래프" loading="lazy" decoding="async" width="922" height="889">
                 <span class="name-cover" style="top:9.3%;left:1.6%;width:18%;bottom:87%;"></span>
             </div>
         </div>
@@ -633,22 +640,22 @@
     <ul class="footer-top-right">
         <li>
             <a href="https://youtube.com/@doctorhan-y4f?si=BXS-TlI3Ximi6fU-" target="_blank">
-                <img src="/images/icon-sns-ytb.png" alt="유튜브">
+                <img src="/images/icon-sns-ytb.webp" alt="유튜브" loading="lazy" decoding="async">
             </a>
         </li>
         <li>
             <a href="https://www.instagram.com/primemathematics/profilecard/?igsh=MXI2NzFmbXV4eWVwaA==" target="_blank">
-                <img src="/images/icon-sns-insta.png" alt="인스타그램">
+                <img src="/images/icon-sns-insta.webp" alt="인스타그램" loading="lazy" decoding="async">
             </a>
         </li>
         <li>
             <a href="https://cafe.naver.com/primemathtutor" target="_blank">
-                <img src="/images/icon-sns-blog.png" alt="네이버">
+                <img src="/images/icon-sns-blog.webp" alt="네이버" loading="lazy" decoding="async">
             </a>
         </li>
         <li>
             <a href="https://blog.naver.com/primemath_deep_edu" target="_blank">
-                <img style="height: 20px;" src="/images/icon-sns-blog2.png" alt="네이버">
+                <img style="height: 20px;" src="/images/icon-sns-blog2.webp" alt="네이버" loading="lazy" decoding="async">
             </a>
         </li>
     </ul>
@@ -658,7 +665,7 @@
 <div class="footer-bottom">
     <div class="footer-bottom-left">
         <div>
-            <img style="height: 50px;" src="/images/footerlogo.png" alt="푸터로고">
+            <img style="height: 50px;" src="/images/footerlogo.webp" alt="푸터로고">
         </div>
         <ul>
             <li>프라임수학</li>

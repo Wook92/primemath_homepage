@@ -112,9 +112,22 @@ def promote_primary_heading(source: str) -> str:
     if marker is None:
         return source
     before, content = source[:marker.end()], source[marker.end():]
-    if re.search(r"<h1\b", content, re.I):
-        return source
-    content = re.sub(r"<h2\b([^>]*)>(.*?)</h2\s*>", r"<h1\1>\2</h1>", content, count=1, flags=re.I | re.S)
+    if not re.search(r"<h1\b", content, re.I):
+        content = re.sub(r"<h2\b([^>]*)>(.*?)</h2\s*>", r"<h1\1>\2</h1>", content, count=1, flags=re.I | re.S)
+    # Replace banner subtitle <h4> inside .bannertextDiv only (never crossing </div>).
+    content = re.sub(
+        r'(<div\b[^>]*\bclass=["\'][^"\']*\bbannertextDiv\b[^"\']*["\'][^>]*>(?:(?!</div>).)*?)<h4\b([^>]*)>(.*?)</h4\s*>',
+        r'\1<div class="banner-sub"\2>\3</div>',
+        content,
+        count=1,
+        flags=re.I | re.S,
+    )
+    # If content has <h1> and <h3> but skips <h2>, shift h3..h5 up by one level so heading hierarchy never skips levels.
+    if re.search(r"<h1\b", content, re.I) and not re.search(r"<h2\b", content, re.I) and re.search(r"<h3\b", content, re.I):
+        def shift_tag(match: re.Match[str]) -> str:
+            slash, level, rest = match.groups()
+            return f"<{slash}h{int(level) - 1}{rest}>"
+        content = re.sub(r"<(/?)h([345])(\b[^>]*)>", shift_tag, content, flags=re.I)
     return before + content
 
 
