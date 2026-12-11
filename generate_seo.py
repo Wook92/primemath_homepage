@@ -301,15 +301,10 @@ def build_structured_data(relative: str, title: str, description: str, canonical
         },
     ]
     if relative != "index.html":
-        parts = relative.split("/")
         items = [
             {"@type": "ListItem", "position": 1, "name": "프라임수학", "item": SITE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": short_name, "item": canonical},
         ]
-        if len(parts) > 1 and parts[0] in CATEGORY_LABELS:
-            items.append({"@type": "ListItem", "position": 2, "name": CATEGORY_LABELS[parts[0]]})
-            items.append({"@type": "ListItem", "position": 3, "name": short_name, "item": canonical})
-        else:
-            items.append({"@type": "ListItem", "position": 2, "name": short_name, "item": canonical})
         graph.append({
             "@type": "BreadcrumbList",
             "@id": canonical + "#breadcrumb",

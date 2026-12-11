@@ -1,5 +1,6 @@
 """Regression tests for crawlability without running JavaScript."""
 
+import json
 import re
 import tempfile
 import unittest
@@ -167,6 +168,20 @@ class GeneratedSiteTests(unittest.TestCase):
                 non_webp = [src for src in page.imgs if src.startswith("/images/") and src.lower().endswith((".png", ".jpg", ".jpeg"))]
                 self.assertEqual(non_webp, [], f"Expected WebP images, found {non_webp}")
                 self.assertEqual(page.canonical, [generate_seo.page_url(path)])
+                ld_match = re.search(
+                    r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>',
+                    source, re.I | re.S,
+                )
+                self.assertIsNotNone(ld_match)
+                ld_data = json.loads(ld_match.group(1))
+                for node in ld_data.get("@graph", []):
+                    if node.get("@type") == "BreadcrumbList":
+                        elements = node.get("itemListElement", [])
+                        self.assertGreaterEqual(len(elements), 2)
+                        for idx, elem in enumerate(elements, start=1):
+                            self.assertEqual(elem.get("position"), idx)
+                            self.assertTrue(elem.get("name"))
+                            self.assertTrue(str(elem.get("item", "")).startswith("https://"))
                 self.assertEqual(len(page.description), 1)
                 self.assertTrue(page.description[0])
                 self.assertIn("/roadmap/middle", page.links)
