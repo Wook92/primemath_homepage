@@ -103,7 +103,9 @@
   margin-top: 36px;
 }
 #fullpage .footersection {
-  height: 250px !important;
+  min-height: 260px;
+  height: auto !important;
+  padding: 36px 0;
   background-image: none !important;
   background-color: #161616;
 }

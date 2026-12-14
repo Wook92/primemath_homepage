@@ -296,10 +296,30 @@ body:not(.fp-responsive) .fp-overflow {
   background-color: #E3E3E3;
   margin: 0 8px;
 }
+.footer-bottom .footer-biz {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: #6B7280;
+}
+.footer-bottom .footer-biz p {
+  margin: 0;
+  word-break: keep-all;
+}
+.footer-bottom .footer-biz strong {
+  font-weight: 600;
+  color: #374151;
+}
+#fullpage .footersection .footer-bottom .footer-biz {
+  color: #A3A3A3;
+}
+#fullpage .footersection .footer-bottom .footer-biz strong {
+  color: #E5E5E5;
+}
 .footer-bottom .copyright {
-  font-size: 14px;
+  font-size: 12px;
   color: #7E7E7E;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .footer-bottom-right {
